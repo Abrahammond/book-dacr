@@ -1,0 +1,4172 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="artifact-type" content="narrative" />
+    <meta name="design-style" content="atelier" />
+    <title>Manual de Identidad de Marca — Abraham Cervantes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+
+        /* 1. Atelier base tokens (adapted without blue) */
+        --background: #fafaf8;
+        --surface-container-low: #ece8e1;
+        --surface-container: #e5e0d8;
+        --surface-container-high: #ddd7cd;
+
+        --on-surface: #111111;
+        --on-surface-variant: #5b5752;
+
+        --outline: #111111;
+        --outline-variant: #d8d3cb;
+
+        --primary: #111111;
+        --on-primary: #fafaf8;
+        --primary-container: #ece8e1;
+        --on-primary-container: #111111;
+        --secondary: #7a5c48;
+        --tertiary: #a89c8c;
+        --error: #9a2b22;
+        --on-error: #fafaf8;
+
+        /* Data & brand series (strictly zero blue) */
+        --data-1: #111111;
+        --data-2: #7a5c48;
+        --data-3: #948a7d;
+        --data-4: #63664a;
+        --data-context: #cfc9bf;
+
+        /* 2. User-mandated typography */
+        --font-headline: "Syne", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-label: "JetBrains Mono", monospace;
+
+        /* Shape (museum curatorial square edges) */
+        --rounded: 0;
+        --rounded-lg: 0;
+        --rounded-full: 0;
+
+        /* Effects */
+        --rule-ink: 1px solid var(--outline);
+        --rule-stone: 1px solid var(--outline-variant);
+        --label-tracking: 0.16em;
+
+        /* 3. Shared semantic & scale tokens */
+        --positive: #4f660d;
+        --warning: #9e6342;
+        --focus: var(--primary);
+
+        --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+        --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
+        --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+        --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+        --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2.5rem;
+        --space-2xl: 4rem;
+        --space-3xl: 6rem;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+        --dur-micro: 120ms;
+        --dur-short: 220ms;
+        --dur-long: 420ms;
+
+        /* Active thematic preview tokens (updated dynamically via data-palette & mode) */
+        --stage-bg: #fafaf8;
+        --stage-surface: #ece8e1;
+        --stage-ink: #111111;
+        --stage-muted: #5b5752;
+        --stage-accent: #7a5c48;
+        --stage-support: #4d4a46;
+        --stage-subtle: #a89c8c;
+
+        /* Palette 1: Colores Tierra */
+        --earth-bg: #f4f0ea;
+        --earth-surface: #e7dfd3;
+        --earth-ink: #261f1b;
+        --earth-accent: #8e4a32;
+        --earth-support: #63664a;
+        --earth-subtle: #b8a38c;
+
+        /* Palette 2: Colores Calidos */
+        --warm-bg: #fbf6ee;
+        --warm-surface: #f3e7d3;
+        --warm-ink: #241712;
+        --warm-accent: #b3401d;
+        --warm-support: #b8731c;
+        --warm-subtle: #9e6342;
+
+        /* Palette 3: Colores Vibrantes (Zero Blue) */
+        --vibrant-bg: #faf9f5;
+        --vibrant-surface: #efece2;
+        --vibrant-ink: #121211;
+        --vibrant-accent: #c42e16;
+        --vibrant-support: #4f660d;
+        --vibrant-subtle: #c28700;
+
+        /* Palette 4: Colores Formales */
+        --formal-bg: #fafaf8;
+        --formal-surface: #ece8e1;
+        --formal-ink: #111111;
+        --formal-accent: #7a5c48;
+        --formal-support: #4d4a46;
+        --formal-subtle: #a89c8c;
+
+        /* Jewelry material tokens */
+        --metal-silver-light: #e7e5e0;
+        --metal-silver-mid: #b6b3ac;
+        --metal-silver-dark: #45433f;
+        --metal-bronze-light: #d6ba96;
+        --metal-bronze-mid: #96724c;
+        --metal-bronze-dark: #3b2a19;
+        --metal-gold-light: #efe0b4;
+        --metal-gold-mid: #b59449;
+        --metal-gold-dark: #4d3c16;
+
+        /* Merchandise fabric tokens */
+        --fabric-canvas: #ece7dc;
+        --fabric-canvas-shadow: #dcd5c6;
+        --fabric-obsidian: #161514;
+        --fabric-bone: #f5f2eb;
+      }
+
+      /* Base reset -- full-bleed without lateral margins or lateral borders on text grids */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        overflow-x: clip;
+        margin: 0;
+        padding: 0;
+        background-color: var(--background);
+        color: var(--on-surface);
+        font-family: var(--font-body);
+        font-size: var(--body-size);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        position: static !important;
+      }
+
+      /* Strict layout rule: zero lateral margins and zero lateral borders on text grids and layout containers */
+      .page-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+      }
+      .page-grid * {
+        min-width: 0;
+      }
+
+      /* Typography voices */
+      .display {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: var(--display-size);
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        margin: 0;
+        color: var(--on-surface);
+      }
+      .display .accent-word {
+        font-weight: 400;
+        color: var(--secondary);
+      }
+
+      h2.section-title {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--headline-size);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin: 0;
+        color: var(--on-surface);
+      }
+
+      h3.subhead {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--subhead-size);
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        margin: 0;
+        color: var(--on-surface);
+      }
+
+      .label {
+        font-family: var(--font-label);
+        font-weight: 400;
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: var(--label-tracking);
+        color: var(--on-surface-variant);
+      }
+
+      .kicker {
+        font-family: var(--font-label);
+        font-weight: 500;
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: var(--label-tracking);
+        color: var(--secondary);
+        display: block;
+      }
+
+      .lede {
+        font-family: var(--font-body);
+        font-weight: 300;
+        font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
+        line-height: 1.6;
+        color: var(--on-surface);
+        max-width: 65ch;
+        margin: 0;
+      }
+
+      p.prose {
+        font-family: var(--font-body);
+        font-weight: 400;
+        font-size: var(--body-size);
+        line-height: 1.65;
+        color: var(--on-surface-variant);
+        max-width: 65ch;
+        margin: 0;
+      }
+
+      /* Curatorial header -- full-bleed, horizontal rules only */
+      .curatorial-header {
+        width: 100%;
+        border-bottom: var(--rule-ink);
+        padding-block: var(--space-md);
+        padding-inline: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-md);
+      }
+
+      .brand-wordmark-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-sm);
+      }
+
+      .curatorial-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-md);
+      }
+
+      .nav-link {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: var(--label-tracking);
+        color: var(--on-surface);
+        text-decoration: none;
+        padding-block: var(--space-xs);
+        border-bottom: 1px solid transparent;
+        transition:
+          border-color var(--dur-micro) var(--ease-out),
+          color var(--dur-micro) var(--ease-out);
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        border-bottom-color: var(--outline);
+        color: var(--secondary);
+      }
+
+      /* Focus rings */
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      /* Sections & full-bleed grids (no lateral margins, no lateral borders) */
+      .exhibition-section {
+        width: 100%;
+        padding-block: var(--space-2xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        border-bottom: var(--rule-ink);
+        border-left: none;
+        border-right: none;
+      }
+
+      .section-header-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: var(--space-xl);
+        padding-block: 0 var(--space-xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        border-bottom: var(--rule-stone);
+        align-items: end;
+      }
+
+      .text-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        border-left: none;
+        border-right: none;
+      }
+
+      .text-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        border-left: none;
+        border-right: none;
+      }
+
+      .text-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-lg);
+        padding-inline: 0;
+        margin-inline: 0;
+        border-left: none;
+        border-right: none;
+      }
+
+      .asymmetric-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: var(--space-2xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        align-items: start;
+      }
+
+      .asymmetric-split-wide {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+        gap: var(--space-2xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        align-items: start;
+      }
+
+      /* Ruled top cells (Atelier treatment 3: no boxes, no lateral borders) */
+      .ruled-top {
+        border-top: var(--rule-ink);
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding-top: var(--space-md);
+        padding-inline: 0;
+        margin-inline: 0;
+        background: transparent;
+      }
+      .ruled-stone {
+        border-top: var(--rule-stone);
+        border-left: none;
+        border-right: none;
+        padding-top: var(--space-md);
+        padding-inline: 0;
+        margin-inline: 0;
+      }
+
+      /* Hero section */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: var(--space-2xl);
+        padding-block: var(--space-2xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        border-bottom: var(--rule-ink);
+        align-items: center;
+      }
+
+      .hero-meta-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-lg);
+        margin-top: var(--space-xl);
+        padding-inline: 0;
+      }
+
+      .meta-value {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--subhead-size);
+        color: var(--on-surface);
+        margin-top: var(--space-xs);
+      }
+
+      /* Interactive controls */
+      .control-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm);
+        padding-block: var(--space-md);
+        border-top: var(--rule-stone);
+        border-bottom: var(--rule-stone);
+      }
+
+      .btn {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: var(--label-tracking);
+        background: transparent;
+        color: var(--on-surface);
+        border: var(--rule-ink);
+        padding: var(--space-sm) var(--space-md);
+        min-height: 44px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        transition:
+          background-color var(--dur-micro) var(--ease-out),
+          color var(--dur-micro) var(--ease-out),
+          opacity var(--dur-micro) var(--ease-out);
+      }
+      .btn:hover {
+        background-color: var(--surface-container-high);
+      }
+      .btn[aria-pressed="true"],
+      .btn.is-active {
+        background-color: var(--primary);
+        color: var(--on-primary);
+      }
+      .btn-secondary {
+        border-color: var(--outline-variant);
+        color: var(--on-surface-variant);
+      }
+      .btn-secondary:hover {
+        border-color: var(--outline);
+        color: var(--on-surface);
+      }
+
+      .status-feedback {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--secondary);
+        min-height: 1.4em;
+        display: inline-block;
+      }
+
+      /* Logo Specimen Stage */
+      .specimen-stage {
+        background-color: var(--stage-bg);
+        color: var(--stage-ink);
+        border-top: var(--rule-ink);
+        border-bottom: var(--rule-ink);
+        border-left: none;
+        border-right: none;
+        padding-block: var(--space-xl);
+        padding-inline: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+        position: relative;
+        transition:
+          background-color var(--dur-short) var(--ease-out),
+          color var(--dur-short) var(--ease-out);
+      }
+
+      .specimen-stage.is-dark {
+        background-color: var(--on-surface);
+        color: var(--background);
+      }
+
+      .logo-svg-live {
+        display: block;
+        transition:
+          width var(--dur-short) var(--ease-out),
+          height var(--dur-short) var(--ease-out);
+        max-width: 100%;
+      }
+
+      /* Exhibition-label caption (Atelier treatment 5) */
+      figcaption.exhibition-caption {
+        border-top: var(--rule-ink);
+        padding-top: var(--space-sm);
+        margin-top: var(--space-md);
+        color: var(--on-surface-variant);
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+      }
+      figcaption.exhibition-caption .label {
+        display: block;
+        color: var(--on-surface);
+        margin-bottom: var(--space-xs);
+      }
+
+      /* Range & Input styling */
+      .control-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+      .control-field label {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: var(--label-tracking);
+        color: var(--on-surface-variant);
+      }
+
+      input[type="range"] {
+        accent-color: var(--primary);
+        width: 100%;
+        min-height: 44px;
+        cursor: pointer;
+      }
+
+      input[type="text"],
+      select {
+        font-family: var(--font-body);
+        font-size: var(--body-size);
+        color: var(--on-surface);
+        background: transparent;
+        border: none;
+        border-bottom: var(--rule-ink);
+        padding: var(--space-sm) var(--space-xs);
+        min-height: 44px;
+        width: 100%;
+      }
+      select {
+        padding-right: var(--space-xl);
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      /* Interactive Anatomy list */
+      .anatomy-item {
+        border-top: var(--rule-stone);
+        padding-block: var(--space-md);
+        padding-inline: 0;
+        cursor: pointer;
+        background: transparent;
+        text-align: left;
+        width: 100%;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--space-md);
+        align-items: start;
+        transition:
+          opacity var(--dur-micro) var(--ease-out),
+          border-color var(--dur-micro) var(--ease-out);
+      }
+      .anatomy-item:hover,
+      .anatomy-item.is-selected {
+        border-top-color: var(--outline);
+      }
+      .anatomy-item.is-selected .anatomy-title {
+        color: var(--secondary);
+      }
+      .anatomy-index {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--secondary);
+        padding-top: 0.2rem;
+      }
+      .anatomy-title {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--subhead-size);
+        color: var(--on-surface);
+        display: block;
+        margin-bottom: var(--space-xs);
+      }
+
+      /* Anatomy SVG highlight states */
+      .anat-part {
+        transition: opacity var(--dur-short) var(--ease-out);
+      }
+      .anat-dimmed {
+        opacity: 0.16;
+      }
+
+      /* Color system swatches (full-bleed grid, zero lateral margins) */
+      .palette-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-md);
+        padding-block: var(--space-md);
+        border-bottom: var(--rule-ink);
+      }
+
+      .palette-tab-btn {
+        text-align: left;
+        padding: var(--space-md) 0;
+        background: transparent;
+        border: none;
+        border-top: 2px solid transparent;
+        cursor: pointer;
+        min-height: 44px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        transition: border-color var(--dur-micro) var(--ease-out);
+      }
+      .palette-tab-btn:hover {
+        border-top-color: var(--outline-variant);
+      }
+      .palette-tab-btn[aria-pressed="true"] {
+        border-top-color: var(--outline);
+      }
+
+      .swatch-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--space-md);
+        padding-block: var(--space-xl);
+      }
+
+      .swatch-item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+
+      .swatch-block {
+        height: 140px;
+        width: 100%;
+        border-top: var(--rule-stone);
+        border-bottom: var(--rule-stone);
+        cursor: pointer;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        padding: var(--space-sm);
+        transition: transform var(--dur-micro) var(--ease-out);
+      }
+      .swatch-block:hover {
+        transform: translateY(-2px);
+      }
+
+      .proportion-bar {
+        display: grid;
+        grid-template-columns: 60fr 30fr 10fr;
+        height: 28px;
+        width: 100%;
+        margin-block: var(--space-md);
+        border-top: var(--rule-ink);
+        border-bottom: var(--rule-ink);
+      }
+
+      /* Typography tester */
+      .type-specimen-row {
+        display: grid;
+        grid-template-columns: minmax(0, 0.35fr) minmax(0, 1fr);
+        gap: var(--space-xl);
+        padding-block: var(--space-lg);
+        border-top: var(--rule-stone);
+        align-items: baseline;
+      }
+
+      .table-museum {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: var(--space-lg);
+      }
+      .table-museum th,
+      .table-museum td {
+        text-align: left;
+        padding-block: var(--space-md);
+        padding-inline: 0 var(--space-lg);
+        border-bottom: var(--rule-stone);
+        vertical-align: top;
+      }
+      .table-museum th {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: var(--label-tracking);
+        color: var(--on-surface-variant);
+        border-top: var(--rule-ink);
+        border-bottom: var(--rule-ink);
+        font-weight: 400;
+      }
+
+      /* Subbrands modular cards (no lateral borders, horizontal rules only) */
+      .subbrand-stage {
+        padding-block: var(--space-xl);
+        border-top: var(--rule-ink);
+        border-bottom: var(--rule-stone);
+        min-height: 210px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: var(--stage-bg);
+        color: var(--stage-ink);
+        transition:
+          background-color var(--dur-short) var(--ease-out),
+          color var(--dur-short) var(--ease-out);
+      }
+      .subbrand-stage.is-inverted {
+        background-color: var(--stage-ink);
+        color: var(--stage-bg);
+      }
+
+      /* vissueller section */
+      .vissueller-stage {
+        padding-block: var(--space-2xl);
+        border-top: var(--rule-ink);
+        border-bottom: var(--rule-ink);
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        gap: var(--space-xl);
+        align-items: center;
+        min-height: 300px;
+        transition:
+          background-color var(--dur-short) var(--ease-out),
+          color var(--dur-short) var(--ease-out);
+      }
+      .vissueller-stage.finish-gallery {
+        background-color: var(--background);
+        color: var(--on-surface);
+      }
+      .vissueller-stage.finish-obsidian {
+        background-color: var(--on-surface);
+        color: var(--background);
+      }
+      .vissueller-stage.finish-terracotta {
+        background-color: var(--earth-accent);
+        color: var(--earth-bg);
+      }
+      .vissueller-stage.finish-active {
+        background-color: var(--stage-bg);
+        color: var(--stage-ink);
+      }
+
+      #vissueller-3d-canvas {
+        width: 100%;
+        height: 240px;
+        min-height: 240px;
+        display: block;
+        cursor: grab;
+      }
+      #vissueller-3d-canvas:active {
+        cursor: grabbing;
+      }
+
+      /* Mockups showcase (clean curatorial objects, no color filters, no blue on tech) */
+      .mockup-panel {
+        border-top: var(--rule-ink);
+        border-bottom: var(--rule-stone);
+        padding-block: var(--space-xl);
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: var(--space-2xl);
+        align-items: center;
+      }
+
+      .mockup-visual-frame {
+        width: 100%;
+        background-color: var(--surface-container-low);
+        padding: var(--space-xl) var(--space-lg);
+        min-height: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Stationery business card interactive flip */
+      .stationery-card {
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: 1.75 / 1;
+        background-color: var(--stage-bg);
+        color: var(--stage-ink);
+        border-top: var(--rule-ink);
+        border-bottom: var(--rule-ink);
+        padding: var(--space-lg);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          background-color var(--dur-short) var(--ease-out),
+          color var(--dur-short) var(--ease-out);
+      }
+      .stationery-card.is-back {
+        background-color: var(--stage-ink);
+        color: var(--stage-bg);
+      }
+
+      /* Scroll reveal animation (GPU-safe only) */
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity var(--dur-long) var(--ease-out),
+          transform var(--dur-long) var(--ease-out);
+      }
+      .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Footer */
+      .curatorial-footer {
+        width: 100%;
+        padding-block: var(--space-2xl);
+        padding-inline: 0;
+        margin-inline: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: var(--space-xl);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 900px) {
+        .hero-grid,
+        .section-header-grid,
+        .asymmetric-split,
+        .asymmetric-split-wide,
+        .vissueller-stage,
+        .mockup-panel,
+        .curatorial-footer,
+        .type-specimen-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .text-grid-3,
+        .text-grid-4,
+        .palette-tabs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .swatch-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .curatorial-header {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .text-grid-2,
+        .text-grid-3,
+        .text-grid-4,
+        .hero-meta-row,
+        .palette-tabs,
+        .swatch-strip {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .page-grid {
+          padding: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-grid" id="manual-root">
+      <!-- HEADER -->
+      <header class="curatorial-header">
+        <div class="brand-wordmark-head">
+          <span class="kicker">Archivo Curatorial · Identidad 01</span>
+          <span class="label">Abraham Cervantes — Manual de Marca</span>
+        </div>
+        <nav class="curatorial-nav" aria-label="Índice del manual">
+          <a class="nav-link" href="#isotipo">01 Isotipo</a>
+          <a class="nav-link" href="#anatomia">02 Significado</a>
+          <a class="nav-link" href="#color">03 Color</a>
+          <a class="nav-link" href="#tipografia">04 Tipografía</a>
+          <a class="nav-link" href="#submarcas">05 Submarcas</a>
+          <a class="nav-link" href="#vissueller">06 vissueller</a>
+          <a class="nav-link" href="#aplicaciones">07 Aplicaciones</a>
+        </nav>
+      </header>
+
+      <!-- HERO / OPENING EXHIBITION -->
+      <section class="hero-grid" aria-labelledby="hero-title">
+        <div>
+          <span class="kicker"
+            >Manual de Identidad de Marca · Edición 2026</span
+          >
+          <h1
+            class="display"
+            id="hero-title"
+            style="margin-top: var(--space-sm)"
+          >
+            Abraham <span class="accent-word">Cervantes</span>
+          </h1>
+          <p class="lede" style="margin-top: var(--space-lg)">
+            Creativo de Contenido Digital. Sistema curatorial diseñado bajo una
+            premisa de claridad museográfica: unir código, diseño e interfaces
+            interactivas para mejorar la vida de las personas mediante
+            tecnología humana y precisa.
+          </p>
+
+          <div class="hero-meta-row">
+            <div class="ruled-top">
+              <span class="label">Signo Principal</span>
+              <div class="meta-value">Asterisco 12P + D·A·C·R</div>
+            </div>
+            <div class="ruled-top">
+              <span class="label">Sistema Tipográfico</span>
+              <div class="meta-value">Syne · Inter · JetBrains Mono</div>
+            </div>
+            <div class="ruled-top">
+              <span class="label">Submarca 3D y Tech</span>
+              <div class="meta-value">vissueller (Independiente)</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <figure style="margin: 0">
+            <div class="specimen-stage" id="hero-logo-stage">
+              <svg
+                id="hero-logo-svg"
+                class="logo-svg-live"
+                width="250"
+                height="250"
+                viewBox="0 0 400 400"
+                role="img"
+                aria-label="Logotipo principal de Abraham Cervantes: asterisco de 12 puntas redondeadas rodeado de las iniciales D, A, C, R y cuatro puntos circulares sin marco"
+              >
+                <g id="hero-logo-group"></g>
+              </svg>
+            </div>
+            <figcaption class="exhibition-caption">
+              <span class="label"
+                >Lámina 00 · Signo abierto sin marco contenedor</span
+              >
+              Composición libre sobre el plano blanco de galería. El cuadrado de
+              referencia técnica no pertenece a la identidad visual.
+            </figcaption>
+          </figure>
+          <div class="control-bar" style="border-top: none">
+            <button
+              type="button"
+              class="btn"
+              id="hero-var-standard"
+              aria-pressed="true"
+              onclick="setGlobalVariant('standard')"
+            >
+              Estándar 12P
+            </button>
+            <button
+              type="button"
+              class="btn"
+              id="hero-var-star"
+              aria-pressed="false"
+              onclick="setGlobalVariant('star')"
+            >
+              Estrella 12P
+            </button>
+            <button
+              type="button"
+              class="btn"
+              id="hero-var-soft"
+              aria-pressed="false"
+              onclick="setGlobalVariant('soft')"
+            >
+              Suave Circular
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 01: LOGOTIPO PRINCIPAL & VARIANTES -->
+      <section
+        class="exhibition-section reveal-item"
+        id="isotipo"
+        aria-labelledby="title-isotipo"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">01 · Logotipo Principal</span>
+            <h2
+              class="section-title"
+              id="title-isotipo"
+              style="margin-top: var(--space-xs)"
+            >
+              Geometría radial de 12 puntas y perímetro abierto
+            </h2>
+          </div>
+          <p class="prose">
+            El isotipo prescinde del nombre completo para operar como un sello
+            de alta síntesis. Alrededor del asterisco central de 12 puntas
+            simétricas redondeadas se disponen las iniciales D, A, C, R en las
+            esquinas, alternadas con cuatro puntos circulares a lo largo del
+            perímetro exterior. Ningún marco cuadrado encierra el conjunto.
+          </p>
+        </div>
+
+        <div class="asymmetric-split" style="margin-top: var(--space-xl)">
+          <div>
+            <div
+              class="specimen-stage"
+              id="inspector-stage"
+              style="min-height: 400px"
+            >
+              <svg
+                id="inspector-svg"
+                class="logo-svg-live"
+                width="220"
+                height="220"
+                viewBox="0 0 400 400"
+                role="img"
+                aria-label="Inspector interactivo del isotipo principal"
+              >
+                <g id="inspector-grid-guides" style="display: none"></g>
+                <g id="inspector-logo-group"></g>
+              </svg>
+            </div>
+
+            <div class="control-bar" style="justify-content: space-between">
+              <span class="label" id="scale-readout"
+                >Escala activa: 220 px · Versión completa (D·A·C·R)</span
+              >
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="copyMainLogoSvg()"
+              >
+                Copiar código SVG
+              </button>
+            </div>
+            <span
+              class="status-feedback"
+              id="svg-copy-feedback"
+              aria-live="polite"
+            ></span>
+          </div>
+
+          <div
+            style="display: flex; flex-direction: column; gap: var(--space-lg)"
+          >
+            <div class="ruled-top">
+              <span class="label">1. Morfología del asterisco central</span>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: var(--space-sm);
+                  margin-top: var(--space-sm);
+                "
+              >
+                <button
+                  type="button"
+                  class="btn"
+                  id="insp-var-standard"
+                  aria-pressed="true"
+                  onclick="setGlobalVariant('standard')"
+                >
+                  01 Estándar
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  id="insp-var-star"
+                  aria-pressed="false"
+                  onclick="setGlobalVariant('star')"
+                >
+                  02 Estrella 12P
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  id="insp-var-soft"
+                  aria-pressed="false"
+                  onclick="setGlobalVariant('soft')"
+                >
+                  03 Suave Circular
+                </button>
+              </div>
+              <p
+                class="prose"
+                id="variant-description"
+                style="margin-top: var(--space-sm)"
+              >
+                Variante principal: doce brazos simétricos con vértices internos
+                y puntas externas suavizadas para equilibrar rigor técnico y
+                cercanía humana.
+              </p>
+            </div>
+
+            <div class="ruled-top">
+              <span class="label">2. Superficie y capas técnicas</span>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: var(--space-sm);
+                  margin-top: var(--space-sm);
+                "
+              >
+                <button
+                  type="button"
+                  class="btn"
+                  id="toggle-grid-btn"
+                  aria-pressed="false"
+                  onclick="toggleInspectorGrid()"
+                >
+                  Retícula de 30°
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  id="toggle-micro-btn"
+                  aria-pressed="false"
+                  onclick="toggleMicroMode()"
+                >
+                  Solo asterisco (micro)
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  id="toggle-contrast-btn"
+                  aria-pressed="false"
+                  onclick="toggleInspectorContrast()"
+                >
+                  Fondo Obsidiana
+                </button>
+              </div>
+            </div>
+
+            <div class="ruled-top">
+              <div class="control-field">
+                <label for="scale-slider"
+                  >3. Prueba de reducción óptica (32 px – 260 px)</label
+                >
+                <input
+                  type="range"
+                  id="scale-slider"
+                  min="32"
+                  max="260"
+                  value="220"
+                  oninput="updateScaleFromSlider(this.value)"
+                />
+              </div>
+              <div
+                class="control-field"
+                style="margin-top: var(--space-sm); max-width: 140px"
+              >
+                <label for="scale-number">Medida exacta (px)</label>
+                <input
+                  type="number"
+                  id="scale-number"
+                  min="32"
+                  max="260"
+                  value="220"
+                  oninput="updateScaleFromNumber(this.value)"
+                />
+              </div>
+              <p class="prose" style="margin-top: var(--space-sm)">
+                Por debajo de 64 px, las iniciales periféricas pierden densidad
+                óptica; el sistema conmuta automáticamente al asterisco aislado
+                para favicons y micro-sellos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-variant gallery side by side -->
+        <div class="text-grid-3" style="margin-top: var(--space-2xl)">
+          <figure style="margin: 0">
+            <div class="specimen-stage" style="min-height: 240px">
+              <svg
+                width="170"
+                height="170"
+                viewBox="0 0 400 400"
+                aria-hidden="true"
+              >
+                <g id="gallery-var-standard"></g>
+              </svg>
+            </div>
+            <figcaption class="exhibition-caption">
+              <span class="label">Variante 01 · Asterisco 12P Estándar</span>
+              Uso institucional principal. Brazos esbeltos con vértices internos
+              y extremos redondeados de radio constante.
+            </figcaption>
+          </figure>
+
+          <figure style="margin: 0">
+            <div class="specimen-stage" style="min-height: 240px">
+              <svg
+                width="170"
+                height="170"
+                viewBox="0 0 400 400"
+                aria-hidden="true"
+              >
+                <g id="gallery-var-star"></g>
+              </svg>
+            </div>
+            <figcaption class="exhibition-caption">
+              <span class="label"
+                >Variante 02 · Estrella de 12 Puntas Redondeadas</span
+              >
+              Proporción radial acentuada para ediciones especiales, portadas
+              editoriales y sellos de gran formato.
+            </figcaption>
+          </figure>
+
+          <figure style="margin: 0">
+            <div class="specimen-stage" style="min-height: 240px">
+              <svg
+                width="170"
+                height="170"
+                viewBox="0 0 400 400"
+                aria-hidden="true"
+              >
+                <g id="gallery-var-soft"></g>
+              </svg>
+            </div>
+            <figcaption class="exhibition-caption">
+              <span class="label"
+                >Variante 03 · Puntas Suaves y Circulares</span
+              >
+              Contorno lobulado de curvatura continua para joyería, cerámica,
+              textiles orgánicos y relieves táctiles.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 02: SIGNIFICADO DETALLADO DEL LOGOTIPO -->
+      <section
+        class="exhibition-section reveal-item"
+        id="anatomia"
+        aria-labelledby="title-anatomia"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">02 · Anatomía y Significado</span>
+            <h2
+              class="section-title"
+              id="title-anatomia"
+              style="margin-top: var(--space-xs)"
+            >
+              Cada trazo responde a una función conceptual y espacial
+            </h2>
+          </div>
+          <p class="prose">
+            Selecciona cualquiera de los cuatro componentes estructurales para
+            aislarlo en la lámina anatómica y consultar su simbolismo dentro de
+            la práctica creativa de Abraham Cervantes.
+          </p>
+        </div>
+
+        <div class="asymmetric-split-wide" style="margin-top: var(--space-xl)">
+          <div>
+            <div class="specimen-stage" style="min-height: 380px">
+              <svg
+                id="anatomy-svg"
+                width="270"
+                height="270"
+                viewBox="0 0 400 400"
+                role="img"
+                aria-label="Diagrama anatómico interactivo de los cuatro elementos del logotipo"
+              >
+                <g id="anat-frame-hint" class="anat-part"></g>
+                <g id="anat-asterisk" class="anat-part"></g>
+                <g id="anat-initials" class="anat-part"></g>
+                <g id="anat-dots" class="anat-part"></g>
+              </svg>
+            </div>
+            <div class="control-bar" style="justify-content: space-between">
+              <span class="label" id="anatomy-active-label"
+                >Vista: Sistema completo</span
+              >
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="selectAnatomyPart('all')"
+              >
+                Ver todo
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              class="anatomy-item"
+              id="anat-btn-asterisk"
+              onclick="selectAnatomyPart('asterisk')"
+            >
+              <span class="anatomy-index">01</span>
+              <span>
+                <span class="anatomy-title"
+                  >El asterisco central de 12 puntas redondeadas</span
+                >
+                <span class="prose" style="display: block">
+                  Actúa como núcleo gravitacional de la identidad. Sus doce
+                  puntas simétricas representan la convergencia
+                  multidisciplinaria del creativo digital —diseño de interfaz,
+                  desarrollo web, automatización de flujos, dirección de arte y
+                  experimentación— así como el ciclo continuo de doce horas de
+                  pensamiento y producción. Al redondear tanto las puntas
+                  externas como los vértices interiores, el signo suaviza la
+                  frialdad geométrica y refleja la vocación humana del trabajo:
+                  tecnología pensada para mejorar la vida de las personas.
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="anatomy-item"
+              id="anat-btn-initials"
+              onclick="selectAnatomyPart('initials')"
+            >
+              <span class="anatomy-index">02</span>
+              <span>
+                <span class="anatomy-title"
+                  >Las cuatro iniciales D, A, C, R en las esquinas</span
+                >
+                <span class="prose" style="display: block">
+                  Dispuestas en los cuatro cuadrantes angulares del perímetro
+                  exterior (D arriba-izquierda, A arriba-derecha, C
+                  abajo-izquierda, R abajo-derecha), condensan la firma nominal
+                  completa del autor sin recurrir a un logotipo textual extenso.
+                  Esta distribución en esquina equilibra el peso visual del
+                  asterisco central y establece una lectura diagonal ordenada de
+                  izquierda a derecha y de arriba hacia abajo.
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="anatomy-item"
+              id="anat-btn-dots"
+              onclick="selectAnatomyPart('dots')"
+            >
+              <span class="anatomy-index">03</span>
+              <span>
+                <span class="anatomy-title"
+                  >Los 4 puntos circulares alternados en el perímetro</span
+                >
+                <span class="prose" style="display: block">
+                  Situados en los ejes cardinales (norte, este, sur, oeste)
+                  exactamente entre cada par de iniciales, funcionan como nodos
+                  de articulación, pausa rítmica y anclaje espacial. En el
+                  lenguaje digital evocan puntos de conexión en una retícula,
+                  puertos de enlace entre disciplinas y latidos de continuidad
+                  que mantienen unida la constelación periférica sin necesidad
+                  de líneas de contorno.
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="anatomy-item"
+              id="anat-btn-open"
+              onclick="selectAnatomyPart('open')"
+            >
+              <span class="anatomy-index">04</span>
+              <span>
+                <span class="anatomy-title"
+                  >La composición abierta sin marco ni cuadrado</span
+                >
+                <span class="prose" style="display: block">
+                  La ausencia deliberada de una caja o borde perimetral
+                  constituye una decisión de diseño esencial: la marca no se
+                  encierra en un recipiente rígido. El espacio blanco
+                  circundante forma parte activa del isotipo, garantizando
+                  respiración curatorial, adaptabilidad sobre cualquier formato
+                  a sangre y apertura intelectual frente a nuevas plataformas y
+                  medios físicos.
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: SISTEMA DE COLOR INTERACTIVO (ZERO BLUE) -->
+      <section
+        class="exhibition-section reveal-item"
+        id="color"
+        aria-labelledby="title-color"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">03 · Sistema Cromático</span>
+            <h2
+              class="section-title"
+              id="title-color"
+              style="margin-top: var(--space-xs)"
+            >
+              Cuatro paletas curadas con exclusión total del color azul
+            </h2>
+          </div>
+          <p class="prose">
+            La identidad opera sobre una base museográfica neutra (blanco
+            galería y tinta profunda en más del 85 % de la superficie)
+            acompañada de cuatro sistemas cromáticos intercambiables: Tierra,
+            Cálidos, Vibrantes y Formales. Por directriz estricta de marca, el
+            color azul queda completamente descartado en paletas, variantes y
+            entornos tecnológicos.
+          </p>
+        </div>
+
+        <div
+          class="palette-tabs"
+          role="group"
+          aria-label="Selector de paletas de color"
+        >
+          <button
+            type="button"
+            class="palette-tab-btn"
+            id="pal-btn-tierra"
+            aria-pressed="false"
+            onclick="selectPalette('tierra')"
+          >
+            <span class="label">Paleta 01</span>
+            <strong
+              style="
+                font-family: var(--font-headline);
+                font-size: var(--subhead-size);
+              "
+              >Colores Tierra</strong
+            >
+            <span class="prose" style="font-size: 0.875rem"
+              >Caliza, terracota, oliva seco y tierra umbra.</span
+            >
+          </button>
+
+          <button
+            type="button"
+            class="palette-tab-btn"
+            id="pal-btn-calidos"
+            aria-pressed="false"
+            onclick="selectPalette('calidos')"
+          >
+            <span class="label">Paleta 02</span>
+            <strong
+              style="
+                font-family: var(--font-headline);
+                font-size: var(--subhead-size);
+              "
+              >Colores Cálidos</strong
+            >
+            <span class="prose" style="font-size: 0.875rem"
+              >Marfil solar, bermellón cálido, ámbar y espresso.</span
+            >
+          </button>
+
+          <button
+            type="button"
+            class="palette-tab-btn"
+            id="pal-btn-vibrantes"
+            aria-pressed="false"
+            onclick="selectPalette('vibrantes')"
+          >
+            <span class="label">Paleta 03</span>
+            <strong
+              style="
+                font-family: var(--font-headline);
+                font-size: var(--subhead-size);
+              "
+              >Colores Vibrantes</strong
+            >
+            <span class="prose" style="font-size: 0.875rem"
+              >Rojo señal, lima ácida, azafrán y tinta pura.</span
+            >
+          </button>
+
+          <button
+            type="button"
+            class="palette-tab-btn"
+            id="pal-btn-formales"
+            aria-pressed="true"
+            onclick="selectPalette('formales')"
+          >
+            <span class="label">Paleta 04</span>
+            <strong
+              style="
+                font-family: var(--font-headline);
+                font-size: var(--subhead-size);
+              "
+              >Colores Formales</strong
+            >
+            <span class="prose" style="font-size: 0.875rem"
+              >Blanco museo, piedra pálida, taupe y grafito.</span
+            >
+          </button>
+        </div>
+
+        <div class="control-bar" style="justify-content: space-between">
+          <div>
+            <span class="label" id="palette-active-title"
+              >Paleta activa: Colores Formales</span
+            >
+            <span
+              class="status-feedback"
+              id="hex-copy-feedback"
+              style="margin-left: var(--space-md)"
+              aria-live="polite"
+              >Haz clic en cualquier muestra para copiar su código HEX</span
+            >
+          </div>
+          <button
+            type="button"
+            class="btn"
+            id="apply-palette-btn"
+            aria-pressed="true"
+            onclick="toggleApplyPaletteToStages()"
+          >
+            Aplicar en láminas en vivo
+          </button>
+        </div>
+
+        <div class="swatch-strip" id="swatch-strip-container"></div>
+
+        <div class="ruled-top" style="margin-top: var(--space-md)">
+          <span class="label"
+            >Regla de proporción espacial (60 % Base · 30 % Superficie y Tinta ·
+            10 % Acento)</span
+          >
+          <div class="proportion-bar" id="palette-proportion-bar">
+            <div id="prop-base" style="background-color: var(--stage-bg)"></div>
+            <div
+              id="prop-surface"
+              style="background-color: var(--stage-ink)"
+            ></div>
+            <div
+              id="prop-accent"
+              style="background-color: var(--stage-accent)"
+            ></div>
+          </div>
+          <p class="prose" id="palette-curatorial-note">
+            Registro monocromático y curatorial inspirado en catálogos de museo
+            contemporáneo. Prioriza la lectura prolongada sin saturación visual.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 04: TIPOGRAFIA OBLIGATORIA -->
+      <section
+        class="exhibition-section reveal-item"
+        id="tipografia"
+        aria-labelledby="title-tipografia"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">04 · Sistema Tipográfico</span>
+            <h2
+              class="section-title"
+              id="title-tipografia"
+              style="margin-top: var(--space-xs)"
+            >
+              Trilogía obligatoria: Syne, Inter y JetBrains Mono
+            </h2>
+          </div>
+          <p class="prose">
+            La voz editorial del sistema descansa exclusivamente en tres
+            familias tipográficas complementarias: Syne aporta carácter
+            arquitectónico en titulares, Inter asegura neutralidad ergonómica en
+            lectura continua y JetBrains Mono estructura coordenadas, etiquetas
+            y datos técnicos.
+          </p>
+        </div>
+
+        <div
+          class="text-grid-2"
+          style="margin-top: var(--space-xl); align-items: end"
+        >
+          <div class="control-field">
+            <label for="type-tester-input"
+              >Probador tipográfico en vivo (escribe tu titular)</label
+            >
+            <input
+              type="text"
+              id="type-tester-input"
+              value="Diseño, código y tecnología centrada en las personas"
+              oninput="updateTypeTester(this.value)"
+            />
+          </div>
+          <div class="control-field">
+            <label for="type-tester-size">Escala de exhibición (px)</label>
+            <input
+              type="range"
+              id="type-tester-size"
+              min="22"
+              max="64"
+              value="40"
+              oninput="updateTypeSize(this.value)"
+            />
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-xl)">
+          <div class="type-specimen-row">
+            <div>
+              <span class="kicker">01 · Display y Titulares</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs)">Syne</h3>
+              <span
+                class="label"
+                style="display: block; margin-top: var(--space-xs)"
+                >Pesos: 400 · 600 · 700 · 800</span
+              >
+              <p
+                class="prose"
+                style="margin-top: var(--space-sm); font-size: 0.9375rem"
+              >
+                Proporciones anchas y cortes geométricos expresivos. Exclusiva
+                para titulares, aperturas de sección y lockups modulares.
+              </p>
+            </div>
+            <div
+              id="preview-syne"
+              style="
+                font-family: var(--font-headline);
+                font-weight: 700;
+                font-size: 40px;
+                line-height: 1.08;
+                letter-spacing: -0.025em;
+                overflow-wrap: break-word;
+              "
+            >
+              Diseño, código y tecnología centrada en las personas
+            </div>
+          </div>
+
+          <div class="type-specimen-row">
+            <div>
+              <span class="kicker">02 · Cuerpo y Narrativa</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs)">Inter</h3>
+              <span
+                class="label"
+                style="display: block; margin-top: var(--space-xs)"
+                >Pesos: 300 · 400 · 500</span
+              >
+              <p
+                class="prose"
+                style="margin-top: var(--space-sm); font-size: 0.9375rem"
+              >
+                Alta altura de x y espaciado calibrado para párrafos
+                curatoriales (máximo 65 caracteres por línea) e interfaces web.
+              </p>
+            </div>
+            <div
+              id="preview-inter"
+              style="
+                font-family: var(--font-body);
+                font-weight: 400;
+                font-size: clamp(1rem, 0.95rem + 0.35vw, 1.25rem);
+                line-height: 1.65;
+                max-width: 65ch;
+              "
+            >
+              Diseño, código y tecnología centrada en las personas — plataformas
+              web a medida, sistemas de pedidos y herramientas digitales
+              construidas con precisión editorial.
+            </div>
+          </div>
+
+          <div
+            class="type-specimen-row"
+            style="border-bottom: var(--rule-stone)"
+          >
+            <div>
+              <span class="kicker">03 · Etiquetas y Datos</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs)">
+                JetBrains Mono
+              </h3>
+              <span
+                class="label"
+                style="display: block; margin-top: var(--space-xs)"
+                >Pesos: 400 · 500 · 600</span
+              >
+              <p
+                class="prose"
+                style="margin-top: var(--space-sm); font-size: 0.9375rem"
+              >
+                Voz técnica monoespaciada para fichas de museo, coordenadas,
+                códigos HEX, numeración tabular y micro-etiquetas en mayúsculas.
+              </p>
+            </div>
+            <div
+              id="preview-mono"
+              style="
+                font-family: var(--font-label);
+                font-weight: 400;
+                font-size: 0.875rem;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                line-height: 1.8;
+              "
+            >
+              IDX 01 · D·A·C·R // 30°×12 // SYNE + INTER + JETBRAINS MONO // SIN
+              AZUL
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: SUBMARCAS MODULARES -->
+      <section
+        class="exhibition-section reveal-item"
+        id="submarcas"
+        aria-labelledby="title-submarcas"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">05 · Submarcas del Ecosistema</span>
+            <h2
+              class="section-title"
+              id="title-submarcas"
+              style="margin-top: var(--space-xs)"
+            >
+              Juegos tipográficos, modulares y de composición
+            </h2>
+          </div>
+          <p class="prose">
+            En lugar de apilar el nombre de cada división debajo del isotipo,
+            las submarcas de Abraham Cervantes reinterpretan los fragmentos del
+            signo —el asterisco de 12 puntas y el punto circular— como
+            operadores tipográficos modulares dentro de composiciones
+            horizontales, corchetes o retículas editoriales, sin utilizar tonos
+            azules.
+          </p>
+        </div>
+
+        <div
+          class="control-bar"
+          style="margin-top: var(--space-lg); justify-content: space-between"
+        >
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm)">
+            <button
+              type="button"
+              class="btn"
+              id="sub-mode-modular"
+              aria-pressed="true"
+              onclick="setSubbrandMode('modular')"
+            >
+              Composición Modular
+            </button>
+            <button
+              type="button"
+              class="btn"
+              id="sub-mode-compact"
+              aria-pressed="false"
+              onclick="setSubbrandMode('compact')"
+            >
+              Sello Compacto
+            </button>
+            <button
+              type="button"
+              class="btn"
+              id="sub-mode-inverted"
+              aria-pressed="false"
+              onclick="toggleSubbrandInverted()"
+            >
+              Modo Invertido
+            </button>
+          </div>
+          <span class="label" id="subbrand-mode-note"
+            >Ecosistema creativo · Sin tonos azules</span
+          >
+        </div>
+
+        <div class="text-grid-2" style="margin-top: var(--space-xl)">
+          <!-- Subbrand 1: AC // WORK -->
+          <article>
+            <div class="subbrand-stage" id="substage-work">
+              <svg
+                viewBox="0 0 520 150"
+                width="100%"
+                height="140"
+                role="img"
+                aria-label="Submarca modular AC Work"
+              >
+                <g id="svg-sub-work"></g>
+              </svg>
+            </div>
+            <div class="ruled-stone">
+              <span class="label"
+                >01 · Plataformas Web e Interfaces (Work)</span
+              >
+              <h3 class="subhead" style="margin-top: var(--space-xs)">
+                AC // WORK — Eje de Barra Oblicua
+              </h3>
+              <p class="prose" style="margin-top: var(--space-xs)">
+                El asterisco de 12 puntas opera en línea de base como ancla
+                rotacional a la izquierda de una doble barra técnica y el
+                titular extendido en Syne 800, con coordenada de archivo en
+                JetBrains Mono.
+              </p>
+            </div>
+          </article>
+
+          <!-- Subbrand 2: VAULT [·] -->
+          <article>
+            <div class="subbrand-stage" id="substage-vault">
+              <svg
+                viewBox="0 0 520 150"
+                width="100%"
+                height="140"
+                role="img"
+                aria-label="Submarca modular Vault Recursos"
+              >
+                <g id="svg-sub-vault"></g>
+              </svg>
+            </div>
+            <div class="ruled-stone">
+              <span class="label"
+                >02 · Recursos, Blog y Componentes (Vault)</span
+              >
+              <h3 class="subhead" style="margin-top: var(--space-xs)">
+                VAULT [·] — Contenedor de Nodo Circular
+              </h3>
+              <p class="prose" style="margin-top: var(--space-xs)">
+                Uno de los cuatro puntos circulares del perímetro se traslada
+                dentro de corchetes arquitectónicos como signo de repositorio
+                activo, equilibrando bloques apilados de Insights y Source.
+              </p>
+            </div>
+          </article>
+
+          <!-- Subbrand 3: ZHUTTO x AC -->
+          <article>
+            <div class="subbrand-stage" id="substage-zhutto">
+              <svg
+                viewBox="0 0 520 150"
+                width="100%"
+                height="140"
+                role="img"
+                aria-label="Submarca modular Zhutto Sistema de Pedidos"
+              >
+                <g id="svg-sub-zhutto"></g>
+              </svg>
+            </div>
+            <div class="ruled-stone">
+              <span class="label">03 · Sistemas a Medida (ZHUTTO)</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs)">
+                ZHUTTO ✳ AC — Operador de Convergencia
+              </h3>
+              <p class="prose" style="margin-top: var(--space-xs)">
+                Para aplicaciones web como el sistema de pedidos de sublimación
+                ZHUTTO, el asterisco se convierte en un nexo matemático de
+                coautoría entre el producto y el autor.
+              </p>
+            </div>
+          </article>
+
+          <!-- Subbrand 4: LAB * STUDIO -->
+          <article>
+            <div class="subbrand-stage" id="substage-lab">
+              <svg
+                viewBox="0 0 520 150"
+                width="100%"
+                height="140"
+                role="img"
+                aria-label="Submarca modular Lab Studio"
+              >
+                <g id="svg-sub-lab"></g>
+              </svg>
+            </div>
+            <div class="ruled-stone">
+              <span class="label"
+                >04 · Experimentación Código y Diseño (Lab)</span
+              >
+              <h3 class="subhead" style="margin-top: var(--space-xs)">
+                LAB · STUDIO — Composición Escalonada
+              </h3>
+              <p class="prose" style="margin-top: var(--space-xs)">
+                Juego tipográfico asimétrico en dos niveles horizontales unidos
+                por un asterisco en miniatura y filete tipográfico. Emplea
+                acentos cálidos o terracota, descartando por completo el azul.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 06: VISSUELLER (IDENTIDAD INDEPENDIENTE) -->
+      <section
+        class="exhibition-section reveal-item"
+        id="vissueller"
+        aria-labelledby="title-vissueller"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">06 · Submarca Independiente</span>
+            <h2
+              class="section-title"
+              id="title-vissueller"
+              style="margin-top: var(--space-xs)"
+            >
+              vissueller: identidad propia para diseño 3D y tecnología
+            </h2>
+          </div>
+          <p class="prose">
+            <strong>vissueller</strong> (Visual + Seller) constituye una entidad
+            visual autónoma dedicada a diseños tridimensionales y proyectos
+            tecnológicos. Su sistema rompe deliberadamente con el logotipo
+            personal: no emplea el asterisco de 12 puntas ni las iniciales D, A,
+            C, R, y omite de forma absoluta el color azul.
+          </p>
+        </div>
+
+        <div
+          class="control-bar"
+          style="margin-top: var(--space-lg); justify-content: space-between"
+        >
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm)">
+            <button
+              type="button"
+              class="btn"
+              id="vis-fin-gallery"
+              aria-pressed="true"
+              onclick="setVissuellerFinish('gallery')"
+            >
+              Blanco Galería
+            </button>
+            <button
+              type="button"
+              class="btn"
+              id="vis-fin-obsidian"
+              aria-pressed="false"
+              onclick="setVissuellerFinish('obsidian')"
+            >
+              Obsidiana 3D
+            </button>
+            <button
+              type="button"
+              class="btn"
+              id="vis-fin-terracotta"
+              aria-pressed="false"
+              onclick="setVissuellerFinish('terracotta')"
+            >
+              Terracota Tech
+            </button>
+            <button
+              type="button"
+              class="btn"
+              id="vis-fin-active"
+              aria-pressed="false"
+              onclick="setVissuellerFinish('active')"
+            >
+              Paleta Activa
+            </button>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="vis-etymology-btn"
+            aria-pressed="false"
+            onclick="toggleVissuellerEtymology()"
+          >
+            Desglose Visual + Seller
+          </button>
+        </div>
+
+        <div class="vissueller-stage finish-gallery" id="vissueller-stage">
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              gap: var(--space-md);
+            "
+          >
+            <svg
+              id="vissueller-wordmark-svg"
+              viewBox="0 0 640 140"
+              width="100%"
+              style="max-width: 560px; height: auto"
+              role="img"
+              aria-label="Logotipo tipográfico minimalista de vissueller"
+            >
+              <g id="vissueller-wordmark-group"></g>
+            </svg>
+            <div
+              id="vissueller-etymology-panel"
+              style="
+                display: none;
+                border-top: 1px solid currentColor;
+                padding-top: var(--space-sm);
+                width: 100%;
+                max-width: 560px;
+              "
+            >
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(2, minmax(0, 1fr));
+                  gap: var(--space-lg);
+                "
+              >
+                <div>
+                  <span class="label" style="color: inherit; opacity: 0.75"
+                    >vis — Visual</span
+                  >
+                  <p
+                    style="
+                      margin: var(--space-xs) 0 0;
+                      font-size: 0.875rem;
+                      opacity: 0.9;
+                    "
+                  >
+                    Modelado espacial, volumen 3D, iluminación arquitectónica y
+                    dirección estética de producto.
+                  </p>
+                </div>
+                <div>
+                  <span class="label" style="color: inherit; opacity: 0.75"
+                    >sueller — Seller</span
+                  >
+                  <p
+                    style="
+                      margin: var(--space-xs) 0 0;
+                      font-size: 0.875rem;
+                      opacity: 0.9;
+                    "
+                  >
+                    Comercio digital, plataformas tecnológicas orientadas a
+                    conversión y ecosistemas funcionales.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <canvas
+              id="vissueller-3d-canvas"
+              aria-label="Estudio tridimensional interactivo en alambre geométrico para vissueller, sin color azul"
+            ></canvas>
+            <span
+              class="label"
+              style="
+                color: inherit;
+                opacity: 0.7;
+                display: block;
+                margin-top: var(--space-xs);
+              "
+            >
+              Estudio volumétrico 3D · Arrastra para rotar (Cero azul)
+            </span>
+          </div>
+        </div>
+
+        <!-- Autonomy rules comparison table -->
+        <table
+          class="table-museum"
+          aria-label="Comparativa de independencia entre Abraham Cervantes y vissueller"
+        >
+          <thead>
+            <tr>
+              <th>Atributo de Identidad</th>
+              <th>Abraham Cervantes (Marca Personal)</th>
+              <th>vissueller (Submarca Independiente 3D y Tech)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Naturaleza del signo</strong></td>
+              <td>
+                Isotipo abierto de 12 puntas redondeadas + iniciales D, A, C, R
+                + 4 puntos circulares.
+              </td>
+              <td>
+                Wordmark tipográfico minimalista con el nombre completo
+                «vissueller» en Syne 700, tracking arquitectónico compacto y
+                doble plano de línea base para «vis» + «sueller».
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Uso del asterisco o D·A·C·R</strong></td>
+              <td>
+                Obligatorio como sello principal y operador modular en submarcas
+                personales.
+              </td>
+              <td>
+                Estrictamente prohibido. No comparte elementos gráficos ni
+                iniciales con la marca madre.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Código cromático tech</strong></td>
+              <td>
+                Monocromo museográfico + paletas Tierra, Cálidos, Vibrantes o
+                Formales.
+              </td>
+              <td>
+                Obsidiana, hueso mineral, terracota y bronce metálico. Exclusión
+                absoluta de cualquier tono azul.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 07: APLICACIONES Y MOCKUPS MINIMALISTAS -->
+      <section
+        class="exhibition-section reveal-item"
+        id="aplicaciones"
+        aria-labelledby="title-aplicaciones"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">07 · Aplicaciones y Soportes</span>
+            <h2
+              class="section-title"
+              id="title-aplicaciones"
+              style="margin-top: var(--space-xs)"
+            >
+              Mockups minimalistas sin filtros de color
+            </h2>
+          </div>
+          <p class="prose">
+            Cada aplicación respeta la limpieza museográfica del sistema sin
+            filtros fotográficos, texturas artificiales ni tonos azules en
+            interfaces tecnológicas. Explora los cuatro soportes clave con
+            actualización en tiempo real según la paleta activa.
+          </p>
+        </div>
+
+        <!-- 1. Plataformas Digitales -->
+        <div class="mockup-panel" style="margin-top: var(--space-xl)">
+          <div class="mockup-visual-frame" id="mockup-digital-frame">
+            <div
+              id="digital-ui-canvas"
+              style="
+                width: 100%;
+                max-width: 560px;
+                background-color: var(--stage-bg);
+                color: var(--stage-ink);
+                border-top: 2px solid var(--stage-ink);
+                border-bottom: 1px solid var(--stage-ink);
+                padding: var(--space-lg);
+                transition:
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  padding-bottom: var(--space-md);
+                  border-bottom: 1px solid var(--stage-subtle);
+                "
+              >
+                <div id="digital-header-mark"></div>
+                <div
+                  style="
+                    display: flex;
+                    gap: var(--space-md);
+                    font-family: var(--font-label);
+                    font-size: 0.7rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.14em;
+                  "
+                >
+                  <span>Work</span>
+                  <span>Vault</span>
+                  <span>About</span>
+                </div>
+              </div>
+              <div
+                style="
+                  padding-block: var(--space-lg);
+                  display: grid;
+                  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+                  gap: var(--space-md);
+                  align-items: end;
+                "
+              >
+                <div>
+                  <span
+                    id="digital-kicker"
+                    style="
+                      font-family: var(--font-label);
+                      font-size: 0.68rem;
+                      text-transform: uppercase;
+                      letter-spacing: 0.16em;
+                      color: var(--stage-accent);
+                      display: block;
+                    "
+                  >
+                    Webapp · Sistema de Pedidos
+                  </span>
+                  <div
+                    id="digital-headline"
+                    style="
+                      font-family: var(--font-headline);
+                      font-weight: 700;
+                      font-size: 1.5rem;
+                      line-height: 1.1;
+                      margin-top: var(--space-xs);
+                    "
+                  >
+                    ZHUTTO — Sublimación y Flujos
+                  </div>
+                  <p
+                    id="digital-sub"
+                    style="
+                      font-family: var(--font-body);
+                      font-size: 0.85rem;
+                      margin: var(--space-sm) 0 0;
+                      opacity: 0.8;
+                    "
+                  >
+                    Arquitectura web limpia sin acentos azules. Prioridad
+                    absoluta al contraste tipográfico.
+                  </p>
+                </div>
+                <div
+                  style="
+                    border-top: 1px solid var(--stage-ink);
+                    padding-top: var(--space-sm);
+                  "
+                >
+                  <span
+                    style="
+                      font-family: var(--font-label);
+                      font-size: 0.65rem;
+                      text-transform: uppercase;
+                      letter-spacing: 0.14em;
+                      display: block;
+                    "
+                    >Favicon 32px</span
+                  >
+                  <div
+                    id="digital-favicon-preview"
+                    style="margin-top: var(--space-xs)"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="kicker">Soporte 01 · Plataformas Digitales</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs)">
+              Interfaces web, cabeceras y micro-íconos
+            </h3>
+            <p class="prose" style="margin-top: var(--space-sm)">
+              En entornos de navegador (vissueller.vercel.app y aplicaciones
+              como ZHUTTO), la barra superior utiliza exclusivamente líneas
+              horizontales de 1 px, alto contraste tinta/papel y el acento
+              activo de la paleta sin recurrir nunca al azul tecnológico.
+            </p>
+            <div
+              class="control-bar"
+              style="margin-top: var(--space-md); border-bottom: none"
+            >
+              <button
+                type="button"
+                class="btn"
+                id="dig-mode-ac"
+                aria-pressed="true"
+                onclick="setDigitalMockupMode('ac')"
+              >
+                Sitio Abraham Cervantes
+              </button>
+              <button
+                type="button"
+                class="btn"
+                id="dig-mode-vis"
+                aria-pressed="false"
+                onclick="setDigitalMockupMode('vis')"
+              >
+                Plataforma 3D vissueller
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Papelería -->
+        <div class="mockup-panel">
+          <div class="mockup-visual-frame">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: var(--space-md);
+                width: 100%;
+              "
+            >
+              <div class="stationery-card" id="stationery-card-el">
+                <div
+                  id="stationery-card-content"
+                  style="
+                    height: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                  "
+                ></div>
+              </div>
+              <span class="label" id="stationery-side-label"
+                >Tarjeta de visita · Anverso (90 × 50 mm · Algodón 350 g)</span
+              >
+            </div>
+          </div>
+
+          <div>
+            <span class="kicker">Soporte 02 · Papelería Curatorial</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs)">
+              Tarjetas impresas y hoja membretada
+            </h3>
+            <p class="prose" style="margin-top: var(--space-sm)">
+              Papel algodón sin estucar con estampado limpio sin bordes ni
+              recuadros alrededor del isotipo. El anverso respira mediante el
+              signo abierto; el reverso alinea los datos de contacto a sangre en
+              JetBrains Mono.
+            </p>
+            <div
+              class="control-bar"
+              style="margin-top: var(--space-md); border-bottom: none"
+            >
+              <button
+                type="button"
+                class="btn"
+                id="stat-front-btn"
+                aria-pressed="true"
+                onclick="setStationerySide('front')"
+              >
+                Anverso
+              </button>
+              <button
+                type="button"
+                class="btn"
+                id="stat-back-btn"
+                aria-pressed="false"
+                onclick="setStationerySide('back')"
+              >
+                Reverso
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Mercancía -->
+        <div class="mockup-panel">
+          <div class="mockup-visual-frame">
+            <svg
+              viewBox="0 0 460 320"
+              width="100%"
+              style="max-width: 440px; height: auto"
+              role="img"
+              aria-label="Mockup minimalista de mercancía: tote bag de lona cruda y camiseta editorial"
+            >
+              <g id="mockup-merch-group"></g>
+            </svg>
+          </div>
+
+          <div>
+            <span class="kicker">Soporte 03 · Mercancía y Textil</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs)">
+              Tote bag de lona y prenda editorial
+            </h3>
+            <p class="prose" style="margin-top: var(--space-sm)">
+              Serigrafía plana a una sola tinta sobre lona cruda o algodón
+              heavyweight negro tinta. Las costuras y etiquetas tejidas
+              mantienen la geometría limpia sin degradados ni efectos de
+              desgaste.
+            </p>
+            <div
+              class="control-bar"
+              style="margin-top: var(--space-md); border-bottom: none"
+            >
+              <button
+                type="button"
+                class="btn"
+                id="merch-mark-main"
+                aria-pressed="true"
+                onclick="setMerchMark('main')"
+              >
+                Isotipo D·A·C·R
+              </button>
+              <button
+                type="button"
+                class="btn"
+                id="merch-mark-vis"
+                aria-pressed="false"
+                onclick="setMerchMark('vis')"
+              >
+                Wordmark vissueller
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Joyería -->
+        <div class="mockup-panel" style="border-bottom: var(--rule-ink)">
+          <div class="mockup-visual-frame">
+            <svg
+              viewBox="0 0 460 300"
+              width="100%"
+              style="max-width: 440px; height: auto"
+              role="img"
+              aria-label="Mockup de joyería minimalista: colgante y anillo sello con el asterisco de 12 puntas"
+            >
+              <g id="mockup-jewelry-group"></g>
+            </svg>
+          </div>
+
+          <div>
+            <span class="kicker">Soporte 04 · Joyería y Orfebrería</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs)">
+              Medalla arquitectónica y anillo sello
+            </h3>
+            <p class="prose" style="margin-top: var(--space-sm)">
+              Para micro-fresado y fundición en metal, el asterisco de 12 puntas
+              utiliza la variante de curvas suavizadas o estándar con
+              bajorrelieve limpio y los cuatro puntos cardinales grabados en
+              bisel.
+            </p>
+            <div
+              class="control-bar"
+              style="margin-top: var(--space-md); border-bottom: none"
+            >
+              <button
+                type="button"
+                class="btn"
+                id="jewel-mat-silver"
+                aria-pressed="true"
+                onclick="setJewelryMaterial('silver')"
+              >
+                Plata Cepillada
+              </button>
+              <button
+                type="button"
+                class="btn"
+                id="jewel-mat-bronze"
+                aria-pressed="false"
+                onclick="setJewelryMaterial('bronze')"
+              >
+                Bronce Patinado
+              </button>
+              <button
+                type="button"
+                class="btn"
+                id="jewel-mat-gold"
+                aria-pressed="false"
+                onclick="setJewelryMaterial('gold')"
+              >
+                Oro Mate
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NORMATIVA DE USO & COLOFÓN -->
+      <section
+        class="exhibition-section reveal-item"
+        style="border-bottom: var(--rule-ink)"
+        aria-labelledby="title-normativa"
+      >
+        <div class="section-header-grid">
+          <div>
+            <span class="kicker">08 · Criterios de Preservación</span>
+            <h2
+              class="section-title"
+              id="title-normativa"
+              style="margin-top: var(--space-xs)"
+            >
+              Usos correctos y restricciones invariables
+            </h2>
+          </div>
+          <p class="prose">
+            Síntesis operativa para preservar la integridad visual del sistema
+            en cualquier producción futura, física o digital.
+          </p>
+        </div>
+
+        <div class="text-grid-2" style="margin-top: var(--space-xl)">
+          <div class="ruled-top">
+            <span class="label" style="color: var(--positive)"
+              >Directrices obligatorias</span
+            >
+            <ul
+              style="
+                margin: var(--space-md) 0 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-sm);
+              "
+            >
+              <li>
+                — Mantener el logotipo principal completamente abierto, sin
+                recuadros ni marcos perimetrales.
+              </li>
+              <li>
+                — Utilizar exclusivamente Syne, Inter y JetBrains Mono en toda
+                pieza editorial o interfaz.
+              </li>
+              <li>
+                — Respetar retículas de texto y diseños a sangre, con margen lateral de 20 a 64 px y sin bordes laterales.
+              </li>
+              <li>
+                — Conmutar al asterisco aislado (sin iniciales) en tamaños
+                inferiores a 64 px.
+              </li>
+              <li>
+                — Reservar el wordmark limpio «vissueller» para proyectos 3D y
+                tecnología, independiente del asterisco.
+              </li>
+            </ul>
+          </div>
+
+          <div class="ruled-top">
+            <span class="label" style="color: var(--error)"
+              >Prácticas prohibidas</span
+            >
+            <ul
+              style="
+                margin: var(--space-md) 0 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-sm);
+              "
+            >
+              <li>
+                × Nunca encerrar el logotipo D·A·C·R dentro de un cuadrado,
+                rectángulo o borde contenedor.
+              </li>
+              <li>
+                × Nunca aplicar tonos azules (ni cian, marino o pizarra azulada)
+                en paletas, submarcas o mockups tech.
+              </li>
+              <li>
+                × Nunca combinar el asterisco de 12 puntas ni las iniciales D,
+                A, C, R con el nombre vissueller.
+              </li>
+              <li>
+                × Nunca aplicar filtros de color, sombras paralelas ni
+                deformaciones de perspectiva sobre el signo.
+              </li>
+              <li>
+                × Nunca colocar submarcas como texto plano debajo del isotipo;
+                emplear las composiciones modulares definidas.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="curatorial-footer">
+        <div>
+          <span class="kicker">Colofón · Archivo de Marca 2026</span>
+          <p class="prose" style="margin-top: var(--space-sm)">
+            Manual de Identidad de Marca desarrollado para Abraham Cervantes —
+            Creativo de Contenido Digital. Basado en el ecosistema público de
+            vissueller.vercel.app, la plataforma de pedidos zhutto.vercel.app y
+            la arquitectura de signo descrita en la especificación de origen.
+          </p>
+        </div>
+        <div class="text-grid-2">
+          <div class="ruled-stone">
+            <span class="label">Ecosistema</span>
+            <p
+              class="prose"
+              style="margin-top: var(--space-xs); font-size: 0.9rem"
+            >
+              vissueller.vercel.app<br />
+              zhutto.vercel.app<br />
+              Work · Vault · About
+            </p>
+          </div>
+          <div class="ruled-stone">
+            <span class="label">Perfiles de Autor</span>
+            <p
+              class="prose"
+              style="margin-top: var(--space-xs); font-size: 0.9rem"
+            >
+              GitHub: abrahammond<br />
+              LinkedIn: abrahammond<br />
+              Behance: danycervantes
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // =========================================================================
+      // State & Configuration (Strictly zero blue across all palettes & mockups)
+      // =========================================================================
+      const appState = {
+        variant: "standard", // 'standard' | 'star' | 'soft'
+        showGrid: false,
+        microMode: false,
+        darkStage: false,
+        scalePx: 220,
+        anatomyPart: "all", // 'all' | 'asterisk' | 'initials' | 'dots' | 'open'
+        paletteId: "formales", // 'tierra' | 'calidos' | 'vibrantes' | 'formales'
+        applyPaletteToStages: true,
+        subbrandMode: "modular", // 'modular' | 'compact'
+        subbrandInverted: false,
+        vissuellerFinish: "gallery",
+        vissuellerEtymology: false,
+        digitalMode: "ac", // 'ac' | 'vis'
+        stationerySide: "front", // 'front' | 'back'
+        merchMark: "main", // 'main' | 'vis'
+        jewelryMaterial: "silver", // 'silver' | 'bronze' | 'gold'
+      };
+
+      const variantSpecs = {
+        standard: {
+          rOut: 94,
+          rIn: 36,
+          tTip: 8.5,
+          tVal: 5.5,
+          desc: `Variante principal: doce brazos simétricos con vértices internos y puntas externas suavizadas para equilibrar rigor técnico y cercanía humana.`,
+        },
+        star: {
+          rOut: 98,
+          rIn: 48,
+          tTip: 5.0,
+          tVal: 5.0,
+          desc: `Variante estrella de 12 puntas redondeadas: facetas radiales más definidas con ángulos suavizados para ediciones editoriales y sellos de gran escala.`,
+        },
+        soft: {
+          rOut: 90,
+          rIn: 52,
+          tTip: 15.0,
+          tVal: 11.0,
+          desc: `Variante suave y circular: lóbulos continuos de curvatura orgánica pensados para joyería, grabados táctiles y soportes textiles.`,
+        },
+      };
+
+      const palettesData = {
+        tierra: {
+          name: `Colores Tierra`,
+          note: `Tonos minerales y orgánicos que vinculan la práctica digital con la calidez matérica de la piedra caliza, la terracota y la madera curada.`,
+          bgVar: `var(--earth-bg)`,
+          surfaceVar: `var(--earth-surface)`,
+          inkVar: `var(--earth-ink)`,
+          accentVar: `var(--earth-accent)`,
+          supportVar: `var(--earth-support)`,
+          subtleVar: `var(--earth-subtle)`,
+          swatches: [
+            {
+              role: `Base · Caliza`,
+              hex: `#F4F0EA`,
+              rgb: `244, 240, 234`,
+              contrast: `14.1:1 vs Tinta`,
+              colorVar: `var(--earth-bg)`,
+              textOn: `var(--earth-ink)`,
+            },
+            {
+              role: `Superficie · Lino`,
+              hex: `#E7DFD3`,
+              rgb: `231, 223, 211`,
+              contrast: `12.3:1 vs Tinta`,
+              colorVar: `var(--earth-surface)`,
+              textOn: `var(--earth-ink)`,
+            },
+            {
+              role: `Tinta · Umbra`,
+              hex: `#261F1B`,
+              rgb: `38, 31, 27`,
+              contrast: `14.1:1 vs Base`,
+              colorVar: `var(--earth-ink)`,
+              textOn: `var(--earth-bg)`,
+            },
+            {
+              role: `Acento · Terracota`,
+              hex: `#8E4A32`,
+              rgb: `142, 74, 50`,
+              contrast: `5.8:1 AA`,
+              colorVar: `var(--earth-accent)`,
+              textOn: `var(--earth-bg)`,
+            },
+            {
+              role: `Soporte · Oliva Seco`,
+              hex: `#63664A`,
+              rgb: `99, 102, 74`,
+              contrast: `5.2:1 AA`,
+              colorVar: `var(--earth-support)`,
+              textOn: `var(--earth-bg)`,
+            },
+          ],
+        },
+        calidos: {
+          name: `Colores Cálidos`,
+          note: `Registro luminoso de alta cercanía humana: marfil solar y bermellón tostado acompañados de ámbar miel y espresso profundo.`,
+          bgVar: `var(--warm-bg)`,
+          surfaceVar: `var(--warm-surface)`,
+          inkVar: `var(--warm-ink)`,
+          accentVar: `var(--warm-accent)`,
+          supportVar: `var(--warm-support)`,
+          subtleVar: `var(--warm-subtle)`,
+          swatches: [
+            {
+              role: `Base · Marfil Solar`,
+              hex: `#FBF6EE`,
+              rgb: `251, 246, 238`,
+              contrast: `15.8:1 vs Tinta`,
+              colorVar: `var(--warm-bg)`,
+              textOn: `var(--warm-ink)`,
+            },
+            {
+              role: `Superficie · Pergamino`,
+              hex: `#F3E7D3`,
+              rgb: `243, 231, 211`,
+              contrast: `13.9:1 vs Tinta`,
+              colorVar: `var(--warm-surface)`,
+              textOn: `var(--warm-ink)`,
+            },
+            {
+              role: `Tinta · Espresso`,
+              hex: `#241712`,
+              rgb: `36, 23, 18`,
+              contrast: `15.8:1 vs Base`,
+              colorVar: `var(--warm-ink)`,
+              textOn: `var(--warm-bg)`,
+            },
+            {
+              role: `Acento · Bermellón`,
+              hex: `#B3401D`,
+              rgb: `179, 64, 29`,
+              contrast: `5.4:1 AA`,
+              colorVar: `var(--warm-accent)`,
+              textOn: `var(--warm-bg)`,
+            },
+            {
+              role: `Soporte · Ámbar`,
+              hex: `#B8731C`,
+              rgb: `184, 115, 28`,
+              contrast: `3.6:1 Gráficos`,
+              colorVar: `var(--warm-support)`,
+              textOn: `var(--warm-ink)`,
+            },
+          ],
+        },
+        vibrantes: {
+          name: `Colores Vibrantes`,
+          note: `Sistema de alto impacto para lanzamientos experimentales y señalética interactiva. Combina rojo señal, lima ácida y azafrán sin recurrir nunca al azul.`,
+          bgVar: `var(--vibrant-bg)`,
+          surfaceVar: `var(--vibrant-surface)`,
+          inkVar: `var(--vibrant-ink)`,
+          accentVar: `var(--vibrant-accent)`,
+          supportVar: `var(--vibrant-support)`,
+          subtleVar: `var(--vibrant-subtle)`,
+          swatches: [
+            {
+              role: `Base · Blanco Galería`,
+              hex: `#FAF9F5`,
+              rgb: `250, 249, 245`,
+              contrast: `18.2:1 vs Tinta`,
+              colorVar: `var(--vibrant-bg)`,
+              textOn: `var(--vibrant-ink)`,
+            },
+            {
+              role: `Superficie · Piedra`,
+              hex: `#EFECE2`,
+              rgb: `239, 236, 226`,
+              contrast: `16.1:1 vs Tinta`,
+              colorVar: `var(--vibrant-surface)`,
+              textOn: `var(--vibrant-ink)`,
+            },
+            {
+              role: `Tinta · Negro Puro`,
+              hex: `#121211`,
+              rgb: `18, 18, 17`,
+              contrast: `18.2:1 vs Base`,
+              colorVar: `var(--vibrant-ink)`,
+              textOn: `var(--vibrant-bg)`,
+            },
+            {
+              role: `Acento · Rojo Señal`,
+              hex: `#C42E16`,
+              rgb: `196, 46, 22`,
+              contrast: `5.6:1 AA`,
+              colorVar: `var(--vibrant-accent)`,
+              textOn: `var(--vibrant-bg)`,
+            },
+            {
+              role: `Soporte · Lima Ácida`,
+              hex: `#4F660D`,
+              rgb: `79, 102, 13`,
+              contrast: `6.5:1 AA`,
+              colorVar: `var(--vibrant-support)`,
+              textOn: `var(--vibrant-bg)`,
+            },
+          ],
+        },
+        formales: {
+          name: `Colores Formales`,
+          note: `Registro monocromático y curatorial inspirado en catálogos de museo contemporáneo. Prioriza la lectura prolongada sin saturación visual.`,
+          bgVar: `var(--formal-bg)`,
+          surfaceVar: `var(--formal-surface)`,
+          inkVar: `var(--formal-ink)`,
+          accentVar: `var(--formal-accent)`,
+          supportVar: `var(--formal-support)`,
+          subtleVar: `var(--formal-subtle)`,
+          swatches: [
+            {
+              role: `Base · Blanco Museo`,
+              hex: `#FAFAF8`,
+              rgb: `250, 250, 248`,
+              contrast: `18.7:1 vs Tinta`,
+              colorVar: `var(--formal-bg)`,
+              textOn: `var(--formal-ink)`,
+            },
+            {
+              role: `Superficie · Piedra`,
+              hex: `#ECE8E1`,
+              rgb: `236, 232, 225`,
+              contrast: `15.5:1 vs Tinta`,
+              colorVar: `var(--formal-surface)`,
+              textOn: `var(--formal-ink)`,
+            },
+            {
+              role: `Tinta · Negro Galería`,
+              hex: `#111111`,
+              rgb: `17, 17, 17`,
+              contrast: `18.7:1 vs Base`,
+              colorVar: `var(--formal-ink)`,
+              textOn: `var(--formal-bg)`,
+            },
+            {
+              role: `Acento · Taupe`,
+              hex: `#7A5C48`,
+              rgb: `122, 92, 72`,
+              contrast: `6.1:1 AA`,
+              colorVar: `var(--formal-accent)`,
+              textOn: `var(--formal-bg)`,
+            },
+            {
+              role: `Soporte · Grafito`,
+              hex: `#4D4A46`,
+              rgb: `77, 74, 70`,
+              contrast: `8.7:1 AA`,
+              colorVar: `var(--formal-support)`,
+              textOn: `var(--formal-bg)`,
+            },
+          ],
+        },
+      };
+
+      // =========================================================================
+      // SVG Geometry Builders
+      // =========================================================================
+      function buildAsteriskPath(variantKey, cx, cy, scale) {
+        const spec = variantSpecs[variantKey] || variantSpecs.standard;
+        const rOut = spec.rOut * scale;
+        const rIn = spec.rIn * scale;
+        const tTip = spec.tTip * scale;
+        const tVal = spec.tVal * scale;
+        const points = 12;
+        const step = (2 * Math.PI) / points;
+        const half = step / 2;
+        let d = ``;
+
+        for (let i = 0; i < points; i++) {
+          const aTip = i * step - Math.PI / 2;
+          const aVal = aTip + half;
+          const aNext = (i + 1) * step - Math.PI / 2;
+
+          const tx = cx + rOut * Math.cos(aTip);
+          const ty = cy + rOut * Math.sin(aTip);
+          const utx = -Math.sin(aTip);
+          const uty = Math.cos(aTip);
+
+          const vx = cx + rIn * Math.cos(aVal);
+          const vy = cy + rIn * Math.sin(aVal);
+          const uvx = -Math.sin(aVal);
+          const uvy = Math.cos(aVal);
+
+          const nx = cx + rOut * Math.cos(aNext);
+          const ny = cy + rOut * Math.sin(aNext);
+          const unx = -Math.sin(aNext);
+          const uny = Math.cos(aNext);
+
+          if (i === 0) {
+            d += `M ${tx.toFixed(2)} ${ty.toFixed(2)} `;
+          }
+
+          const c1x = tx + tTip * utx;
+          const c1y = ty + tTip * uty;
+          const c2x = vx - tVal * uvx;
+          const c2y = vy - tVal * uvy;
+          d += `C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${vx.toFixed(2)} ${vy.toFixed(2)} `;
+
+          const c3x = vx + tVal * uvx;
+          const c3y = vy + tVal * uvy;
+          const c4x = nx - tTip * unx;
+          const c4y = ny - tTip * uny;
+          d += `C ${c3x.toFixed(2)} ${c3y.toFixed(2)}, ${c4x.toFixed(2)} ${c4y.toFixed(2)}, ${nx.toFixed(2)} ${ny.toFixed(2)} `;
+        }
+        d += `Z`;
+        return d;
+      }
+
+      function buildMainLogoMarkup(variantKey, options) {
+        const opts = options || {};
+        const onlyAsterisk = Boolean(opts.onlyAsterisk);
+        const fillColor = opts.fillColor || `currentColor`;
+        const accentColor = opts.accentColor || fillColor;
+        const asteriskScale = onlyAsterisk ? 1.65 : 1.0;
+        const astPath = buildAsteriskPath(variantKey, 200, 200, asteriskScale);
+
+        let svg = `<path d="${astPath}" fill="${fillColor}" />`;
+
+        if (!onlyAsterisk) {
+          // 4 corner initials D, A, C, R (no enclosing frame/square!)
+          const letters = [
+            { char: `D`, x: 74, y: 74 },
+            { char: `A`, x: 326, y: 74 },
+            { char: `C`, x: 74, y: 326 },
+            { char: `R`, x: 326, y: 326 },
+          ];
+          for (let i = 0; i < letters.length; i++) {
+            const l = letters[i];
+            svg += `<text x="${l.x}" y="${l.y}" fill="${fillColor}" font-family="'Syne', sans-serif" font-weight="700" font-size="34" text-anchor="middle" dominant-baseline="central">${l.char}</text>`;
+          }
+          // 4 alternating circular dots along outer perimeter
+          const dots = [
+            { x: 200, y: 74 },
+            { x: 326, y: 200 },
+            { x: 200, y: 326 },
+            { x: 74, y: 200 },
+          ];
+          for (let j = 0; j < dots.length; j++) {
+            const dt = dots[j];
+            svg += `<circle cx="${dt.x}" cy="${dt.y}" r="6.5" fill="${accentColor}" />`;
+          }
+        }
+        return svg;
+      }
+
+      function buildConstructionGridMarkup() {
+        let g = `<g stroke="currentColor" stroke-opacity="0.26" fill="none" stroke-width="1" stroke-dasharray="3 4">`;
+        for (let i = 0; i < 12; i++) {
+          const a = i * (Math.PI / 6);
+          const x2 = 200 + 145 * Math.cos(a);
+          const y2 = 200 + 145 * Math.sin(a);
+          g += `<line x1="200" y1="200" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" />`;
+        }
+        g += `<circle cx="200" cy="200" r="94" />`;
+        g += `<circle cx="200" cy="200" r="36" />`;
+        g += `<line x1="74" y1="54" x2="74" y2="346" />`;
+        g += `<line x1="326" y1="54" x2="326" y2="346" />`;
+        g += `<line x1="54" y1="74" x2="346" y2="74" />`;
+        g += `<line x1="54" y1="326" x2="346" y2="326" />`;
+        g += `</g>`;
+        g += `<text x="200" y="382" fill="currentColor" fill-opacity="0.55" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle" letter-spacing="1.5">EJES VIRTUALES DE CONSTRUCCIÓN · NO INTEGRAN EL LOGO</text>`;
+        return g;
+      }
+
+      // =========================================================================
+      // Renderers
+      // =========================================================================
+      function renderMainLogos() {
+        const accent = appState.applyPaletteToStages
+          ? `var(--stage-accent)`
+          : `currentColor`;
+
+        const heroGroup = document.getElementById("hero-logo-group");
+        if (heroGroup) {
+          heroGroup.innerHTML = buildMainLogoMarkup(appState.variant, {
+            onlyAsterisk: false,
+            fillColor: `currentColor`,
+            accentColor: accent,
+          });
+        }
+
+        const inspGroup = document.getElementById("inspector-logo-group");
+        const isMicroEffective = appState.microMode || appState.scalePx < 64;
+        if (inspGroup) {
+          inspGroup.innerHTML = buildMainLogoMarkup(appState.variant, {
+            onlyAsterisk: isMicroEffective,
+            fillColor: `currentColor`,
+            accentColor: accent,
+          });
+        }
+
+        const inspGuides = document.getElementById("inspector-grid-guides");
+        if (inspGuides) {
+          inspGuides.style.display = appState.showGrid ? "block" : "none";
+          if (appState.showGrid) {
+            inspGuides.innerHTML = buildConstructionGridMarkup();
+          }
+        }
+
+        const readout = document.getElementById("scale-readout");
+        if (readout) {
+          const modeLabel = isMicroEffective
+            ? `Asterisco aislado (reducción < 64 px o modo micro)`
+            : `Versión completa (D·A·C·R + 4 puntos)`;
+          readout.textContent = `Escala activa: ${appState.scalePx} px · ${modeLabel}`;
+        }
+
+        // Gallery 3 variants
+        const galStd = document.getElementById("gallery-var-standard");
+        const galStar = document.getElementById("gallery-var-star");
+        const galSoft = document.getElementById("gallery-var-soft");
+        if (galStd)
+          galStd.innerHTML = buildMainLogoMarkup("standard", {
+            fillColor: `currentColor`,
+            accentColor: accent,
+          });
+        if (galStar)
+          galStar.innerHTML = buildMainLogoMarkup("star", {
+            fillColor: `currentColor`,
+            accentColor: accent,
+          });
+        if (galSoft)
+          galSoft.innerHTML = buildMainLogoMarkup("soft", {
+            fillColor: `currentColor`,
+            accentColor: accent,
+          });
+      }
+
+      function renderAnatomyDiagram() {
+        const part = appState.anatomyPart;
+        const astGroup = document.getElementById("anat-asterisk");
+        const initGroup = document.getElementById("anat-initials");
+        const dotsGroup = document.getElementById("anat-dots");
+        const hintGroup = document.getElementById("anat-frame-hint");
+        const accent = appState.applyPaletteToStages
+          ? `var(--stage-accent)`
+          : `currentColor`;
+
+        if (astGroup) {
+          astGroup.innerHTML = `<path d="${buildAsteriskPath(appState.variant, 200, 200, 1)}" fill="currentColor" />`;
+          astGroup.classList.toggle(
+            "anat-dimmed",
+            part !== "all" && part !== "asterisk",
+          );
+        }
+
+        if (initGroup) {
+          const letters = [
+            { char: `D`, x: 74, y: 74 },
+            { char: `A`, x: 326, y: 74 },
+            { char: `C`, x: 74, y: 326 },
+            { char: `R`, x: 326, y: 326 },
+          ];
+          let html = ``;
+          for (let i = 0; i < letters.length; i++) {
+            html += `<text x="${letters[i].x}" y="${letters[i].y}" fill="currentColor" font-family="'Syne', sans-serif" font-weight="700" font-size="34" text-anchor="middle" dominant-baseline="central">${letters[i].char}</text>`;
+          }
+          initGroup.innerHTML = html;
+          initGroup.classList.toggle(
+            "anat-dimmed",
+            part !== "all" && part !== "initials",
+          );
+        }
+
+        if (dotsGroup) {
+          const dots = [
+            { x: 200, y: 74 },
+            { x: 326, y: 200 },
+            { x: 200, y: 326 },
+            { x: 74, y: 200 },
+          ];
+          let html = ``;
+          for (let j = 0; j < dots.length; j++) {
+            html += `<circle cx="${dots[j].x}" cy="${dots[j].y}" r="7.5" fill="${accent}" />`;
+          }
+          dotsGroup.innerHTML = html;
+          dotsGroup.classList.toggle(
+            "anat-dimmed",
+            part !== "all" && part !== "dots",
+          );
+        }
+
+        if (hintGroup) {
+          if (part === "open") {
+            hintGroup.innerHTML = `
+        <line x1="28" y1="28" x2="372" y2="28" stroke="${accent}" stroke-width="1" stroke-dasharray="4 6" />
+        <line x1="28" y1="372" x2="372" y2="372" stroke="${accent}" stroke-width="1" stroke-dasharray="4 6" />
+        <text x="200" y="388" fill="${accent}" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle" letter-spacing="1.5">ESPACIO ABIERTO · SIN MARCO CUADRADO</text>
+      `;
+          } else {
+            hintGroup.innerHTML = ``;
+          }
+        }
+
+        const labelEl = document.getElementById("anatomy-active-label");
+        const labelMap = {
+          all: `Vista: Sistema completo`,
+          asterisk: `Foco 01: Asterisco central de 12 puntas redondeadas`,
+          initials: `Foco 02: Cuatro iniciales D · A · C · R en esquinas`,
+          dots: `Foco 03: Cuatro puntos circulares en ejes cardinales`,
+          open: `Foco 04: Composición abierta sin contenedor cuadrado`,
+        };
+        if (labelEl) labelEl.textContent = labelMap[part] || labelMap.all;
+      }
+
+      function renderPaletteSection() {
+        const pal = palettesData[appState.paletteId] || palettesData.formales;
+        const root = document.documentElement;
+
+        if (appState.applyPaletteToStages) {
+          root.style.setProperty("--stage-bg", pal.bgVar);
+          root.style.setProperty("--stage-surface", pal.surfaceVar);
+          root.style.setProperty("--stage-ink", pal.inkVar);
+          root.style.setProperty("--stage-accent", pal.accentVar);
+          root.style.setProperty("--stage-support", pal.supportVar);
+          root.style.setProperty("--stage-subtle", pal.subtleVar);
+        } else {
+          root.style.setProperty("--stage-bg", `var(--formal-bg)`);
+          root.style.setProperty("--stage-surface", `var(--formal-surface)`);
+          root.style.setProperty("--stage-ink", `var(--formal-ink)`);
+          root.style.setProperty("--stage-accent", `var(--formal-accent)`);
+          root.style.setProperty("--stage-support", `var(--formal-support)`);
+          root.style.setProperty("--stage-subtle", `var(--formal-subtle)`);
+        }
+
+        const container = document.getElementById("swatch-strip-container");
+        if (container) {
+          let html = ``;
+          for (let i = 0; i < pal.swatches.length; i++) {
+            const s = pal.swatches[i];
+            html += `
+        <div class="swatch-item">
+          <button type="button" class="swatch-block" style="background-color: ${s.colorVar}; color: ${s.textOn}; border-left: none; border-right: none;" onclick="copyHexValue('${s.hex}')" aria-label="Copiar ${s.role} ${s.hex}">
+            <span class="label" style="color: ${s.textOn};">${s.hex}</span>
+          </button>
+          <div style="border-top: var(--rule-stone); padding-top: var(--space-xs);">
+            <strong style="font-family: var(--font-headline); font-size: 0.95rem; display: block;">${s.role}</strong>
+            <span class="label" style="display: block; margin-top: 2px;">RGB ${s.rgb}</span>
+            <span class="label" style="display: block; color: var(--secondary); margin-top: 2px;">${s.contrast}</span>
+          </div>
+        </div>
+      `;
+          }
+          container.innerHTML = html;
+        }
+
+        const titleEl = document.getElementById("palette-active-title");
+        if (titleEl) titleEl.textContent = `Paleta activa: ${pal.name}`;
+
+        const noteEl = document.getElementById("palette-curatorial-note");
+        if (noteEl) noteEl.textContent = pal.note;
+
+        const propBase = document.getElementById("prop-base");
+        const propSurf = document.getElementById("prop-surface");
+        const propAcc = document.getElementById("prop-accent");
+        if (propBase) propBase.style.backgroundColor = pal.bgVar;
+        if (propSurf) propSurf.style.backgroundColor = pal.inkVar;
+        if (propAcc) propAcc.style.backgroundColor = pal.accentVar;
+      }
+
+      function renderSubbrands() {
+        const isCompact = appState.subbrandMode === "compact";
+        const accent = appState.applyPaletteToStages
+          ? `var(--stage-accent)`
+          : `var(--secondary)`;
+        const stages = [
+          "substage-work",
+          "substage-vault",
+          "substage-zhutto",
+          "substage-lab",
+        ];
+
+        for (let i = 0; i < stages.length; i++) {
+          const el = document.getElementById(stages[i]);
+          if (el) el.classList.toggle("is-inverted", appState.subbrandInverted);
+        }
+
+        const smallAst = (cx, cy, s) =>
+          `<path d="${buildAsteriskPath(appState.variant, cx, cy, s)}" fill="currentColor" />`;
+
+        // 1. AC // WORK
+        const wEl = document.getElementById("svg-sub-work");
+        if (wEl) {
+          if (isCompact) {
+            wEl.innerHTML = `
+        ${smallAst(96, 75, 0.28)}
+        <text x="148" y="84" fill="${accent}" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="22">//</text>
+        <text x="186" y="88" fill="currentColor" font-family="'Syne', sans-serif" font-weight="800" font-size="40" letter-spacing="-1.5">WORK</text>
+      `;
+          } else {
+            wEl.innerHTML = `
+        ${smallAst(66, 75, 0.28)}
+        <line x1="112" y1="42" x2="112" y2="108" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" />
+        <text x="134" y="64" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2.2">ABRAHAM CERVANTES · 01</text>
+        <text x="134" y="102" fill="currentColor" font-family="'Syne', sans-serif" font-weight="800" font-size="42" letter-spacing="-1.5">WORK</text>
+        <text x="365" y="102" fill="${accent}" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="28">//</text>
+        <text x="400" y="100" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="13" letter-spacing="2">INTERFACES</text>
+      `;
+          }
+        }
+
+        // 2. VAULT [·]
+        const vEl = document.getElementById("svg-sub-vault");
+        if (vEl) {
+          if (isCompact) {
+            vEl.innerHTML = `
+        <text x="70" y="88" fill="currentColor" font-family="'Syne', sans-serif" font-weight="700" font-size="38" letter-spacing="-1">VAULT</text>
+        <text x="255" y="86" fill="currentColor" font-family="'JetBrains Mono', monospace" font-weight="400" font-size="34">[</text>
+        <circle cx="290" cy="76" r="8" fill="${accent}" />
+        <text x="312" y="86" fill="currentColor" font-family="'JetBrains Mono', monospace" font-weight="400" font-size="34">]</text>
+      `;
+          } else {
+            vEl.innerHTML = `
+        <text x="38" y="86" fill="currentColor" font-family="'Syne', sans-serif" font-weight="700" font-size="42" letter-spacing="-1">VAULT</text>
+        <text x="228" y="84" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="36">[</text>
+        <circle cx="264" cy="74" r="8.5" fill="${accent}" />
+        <text x="286" y="84" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="36">]</text>
+        <line x1="330" y1="74" x2="480" y2="74" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" />
+        <text x="330" y="56" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2">INSIGHTS · BLOG</text>
+        <text x="330" y="96" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2">SOURCE · ASSETS</text>
+      `;
+          }
+        }
+
+        // 3. ZHUTTO x AC
+        const zEl = document.getElementById("svg-sub-zhutto");
+        if (zEl) {
+          if (isCompact) {
+            zEl.innerHTML = `
+        <text x="58" y="88" fill="currentColor" font-family="'Syne', sans-serif" font-weight="800" font-size="34" letter-spacing="-1">ZHUTTO</text>
+        ${smallAst(272, 76, 0.22)}
+        <text x="312" y="88" fill="${accent}" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="24">AC</text>
+      `;
+          } else {
+            zEl.innerHTML = `
+        <text x="38" y="54" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2.2">WEBAPP · SISTEMA DE PEDIDOS</text>
+        <text x="38" y="98" fill="currentColor" font-family="'Syne', sans-serif" font-weight="800" font-size="38" letter-spacing="-1.2">ZHUTTO</text>
+        ${smallAst(270, 84, 0.24)}
+        <text x="308" y="96" fill="${accent}" font-family="'Syne', sans-serif" font-weight="600" font-size="24">CERVANTES</text>
+      `;
+          }
+        }
+
+        // 4. LAB * STUDIO
+        const lEl = document.getElementById("svg-sub-lab");
+        if (lEl) {
+          if (isCompact) {
+            lEl.innerHTML = `
+        <text x="64" y="88" fill="currentColor" font-family="'Syne', sans-serif" font-weight="700" font-size="36">LAB</text>
+        ${smallAst(192, 76, 0.2)}
+        <text x="228" y="88" fill="${accent}" font-family="'Syne', sans-serif" font-weight="500" font-size="36">STUDIO</text>
+      `;
+          } else {
+            lEl.innerHTML = `
+        <text x="38" y="64" fill="currentColor" font-family="'Syne', sans-serif" font-weight="800" font-size="40" letter-spacing="-1">LAB</text>
+        <line x1="158" y1="52" x2="478" y2="52" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" />
+        ${smallAst(186, 100, 0.2)}
+        <text x="224" y="112" fill="${accent}" font-family="'Syne', sans-serif" font-weight="600" font-size="38" letter-spacing="-0.8">STUDIO</text>
+        <text x="38" y="110" fill="currentColor" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2">CÓDIGO + ARTE</text>
+      `;
+          }
+        }
+      }
+
+      function renderVissueller() {
+        const stage = document.getElementById("vissueller-stage");
+        if (stage) {
+          stage.classList.remove(
+            "finish-gallery",
+            "finish-obsidian",
+            "finish-terracotta",
+            "finish-active",
+          );
+          stage.classList.add(`finish-${appState.vissuellerFinish}`);
+        }
+
+        const etymPanel = document.getElementById("vissueller-etymology-panel");
+        if (etymPanel) {
+          etymPanel.style.display = appState.vissuellerEtymology
+            ? "block"
+            : "none";
+        }
+
+        const group = document.getElementById("vissueller-wordmark-group");
+        if (!group) return;
+
+        const isEtym = appState.vissuellerEtymology;
+        const accentColor =
+          appState.vissuellerFinish === "terracotta"
+            ? `currentColor`
+            : appState.applyPaletteToStages
+              ? `var(--stage-accent)`
+              : `var(--earth-accent)`;
+
+        // Minimalist full-name wordmark "vissueller" -- NO 12-point asterisk, NO D A C R, ZERO blue
+        // Clean geometric Syne wordmark with stepped architectural dual-plane rule expressing Visual + Seller duality.
+        group.innerHTML = `
+    <g>
+      <text x="14" y="88" fill="currentColor" font-family="'Syne', sans-serif" font-weight="700" font-size="82" letter-spacing="-4">
+        <tspan fill="${isEtym ? accentColor : "currentColor"}">vis</tspan><tspan fill="currentColor" font-weight="${isEtym ? "500" : "700"}">sueller</tspan>
+      </text>
+      <!-- Stepped architectural baseline for Visual + Seller duality -->
+      <line x1="16" y1="108" x2="132" y2="108" stroke="${accentColor}" stroke-width="2.5" />
+      <line x1="142" y1="114" x2="508" y2="114" stroke="currentColor" stroke-width="1" stroke-opacity="0.38" />
+    </g>
+  `;
+      }
+
+      // =========================================================================
+      // Procedural 3D Wireframe Prism for vissueller (Zero Blue, Canvas 2D)
+      // =========================================================================
+      const cubeState = {
+        angleX: 0.45,
+        angleY: 0.65,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        animId: null,
+      };
+
+      function initVissueller3DCanvas() {
+        const canvas = document.getElementById("vissueller-3d-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        function resizeCanvas() {
+          const w = canvas.offsetWidth || 300;
+          const h = canvas.offsetHeight || 240;
+          canvas.width = w;
+          canvas.height = h;
+        }
+        resizeCanvas();
+
+        const vertices = [
+          [-1, -1, -1],
+          [1, -1, -1],
+          [1, 1, -1],
+          [-1, 1, -1],
+          [-1, -1, 1],
+          [1, -1, 1],
+          [1, 1, 1],
+          [-1, 1, 1],
+          [0, -1.45, 0],
+          [0, 1.45, 0],
+        ];
+        const edges = [
+          [0, 1],
+          [1, 2],
+          [2, 3],
+          [3, 0],
+          [4, 5],
+          [5, 6],
+          [6, 7],
+          [7, 4],
+          [0, 4],
+          [1, 5],
+          [2, 6],
+          [3, 7],
+          [8, 0],
+          [8, 1],
+          [8, 4],
+          [8, 5],
+          [9, 2],
+          [9, 3],
+          [9, 6],
+          [9, 7],
+        ];
+
+        canvas.addEventListener("pointerdown", function (e) {
+          cubeState.dragging = true;
+          cubeState.lastX = e.clientX;
+          cubeState.lastY = e.clientY;
+        });
+        window.addEventListener("pointerup", function () {
+          cubeState.dragging = false;
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (!cubeState.dragging) return;
+          const dx = e.clientX - cubeState.lastX;
+          const dy = e.clientY - cubeState.lastY;
+          cubeState.angleY += dx * 0.01;
+          cubeState.angleX += dy * 0.01;
+          cubeState.lastX = e.clientX;
+          cubeState.lastY = e.clientY;
+        });
+
+        const prefersReduced =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function drawFrame() {
+          if (canvas.width !== canvas.offsetWidth && canvas.offsetWidth > 0) {
+            resizeCanvas();
+          }
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          if (!cubeState.dragging && !prefersReduced) {
+            cubeState.angleY += 0.006;
+            cubeState.angleX += 0.002;
+          }
+
+          const stageEl = document.getElementById("vissueller-stage");
+          const stageStyle = stageEl ? getComputedStyle(stageEl) : null;
+          const strokeCol = stageStyle ? stageStyle.color : "#111111";
+
+          const cosY = Math.cos(cubeState.angleY);
+          const sinY = Math.sin(cubeState.angleY);
+          const cosX = Math.cos(cubeState.angleX);
+          const sinX = Math.sin(cubeState.angleX);
+
+          const projected = [];
+          const scale = Math.min(w, h) * 0.25;
+          for (let i = 0; i < vertices.length; i++) {
+            const vx = vertices[i][0];
+            const vy = vertices[i][1];
+            const vz = vertices[i][2];
+
+            const x1 = vx * cosY - vz * sinY;
+            const z1 = vx * sinY + vz * cosY;
+            const y2 = vy * cosX - z1 * sinX;
+            const z2 = vy * sinX + z1 * cosX;
+
+            const factor = 3.6 / (3.6 + z2);
+            projected.push([
+              w / 2 + x1 * scale * factor,
+              h / 2 + y2 * scale * factor,
+            ]);
+          }
+
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1.25;
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath();
+          for (let j = 0; j < edges.length; j++) {
+            const a = projected[edges[j][0]];
+            const b = projected[edges[j][1]];
+            ctx.moveTo(a[0], a[1]);
+            ctx.lineTo(b[0], b[1]);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = strokeCol;
+          ctx.globalAlpha = 1;
+          for (let k = 0; k < projected.length; k++) {
+            ctx.beginPath();
+            ctx.arc(projected[k][0], projected[k][1], 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!prefersReduced) {
+            cubeState.animId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        if (cubeState.animId) cancelAnimationFrame(cubeState.animId);
+        drawFrame();
+      }
+
+      // =========================================================================
+      // Mockups Renderers (Clean, Zero Filters, Zero Blue)
+      // =========================================================================
+      function renderMockups() {
+        const accent = appState.applyPaletteToStages
+          ? `var(--stage-accent)`
+          : `var(--secondary)`;
+
+        // 1. Digital Platform Mockup
+        const digHead = document.getElementById("digital-header-mark");
+        const digKicker = document.getElementById("digital-kicker");
+        const digHeadline = document.getElementById("digital-headline");
+        const digSub = document.getElementById("digital-sub");
+        const digFav = document.getElementById("digital-favicon-preview");
+
+        if (digHead && digKicker && digHeadline && digSub && digFav) {
+          if (appState.digitalMode === "ac") {
+            digHead.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="26" height="26" viewBox="0 0 400 400" aria-hidden="true">
+            <path d="${buildAsteriskPath(appState.variant, 200, 200, 1.55)}" fill="currentColor" />
+          </svg>
+          <span style="font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;">Abraham Cervantes</span>
+        </div>
+      `;
+            digKicker.textContent = `Webapp · Sistema de Pedidos`;
+            digHeadline.textContent = `ZHUTTO — Sublimación y Flujos`;
+            digSub.textContent = `Arquitectura web limpia sin acentos azules. Prioridad absoluta al contraste tipográfico.`;
+            digFav.innerHTML = `
+        <div style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background-color: var(--stage-ink); color: var(--stage-bg);">
+          <svg width="20" height="20" viewBox="0 0 400 400" aria-hidden="true">
+            <path d="${buildAsteriskPath(appState.variant, 200, 200, 1.6)}" fill="currentColor" />
+          </svg>
+        </div>
+      `;
+          } else {
+            digHead.innerHTML = `
+        <svg width="114" height="24" viewBox="0 0 360 80" aria-hidden="true">
+          <text x="4" y="54" fill="currentColor" font-family="'Syne', sans-serif" font-weight="700" font-size="52" letter-spacing="-2.5">vissueller</text>
+          <line x1="4" y1="68" x2="78" y2="68" stroke="${accent}" stroke-width="2.5" />
+          <line x1="84" y1="72" x2="310" y2="72" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" />
+        </svg>
+      `;
+            digKicker.textContent = `3D & Tech · Plataforma Independiente`;
+            digHeadline.textContent = `Visual + Seller Studio 3D`;
+            digSub.textContent = `Entorno de producto 3D y desarrollo tecnológico estructurado en obsidiana, piedra y bronce, sin color azul.`;
+            digFav.innerHTML = `
+        <div style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background-color: var(--stage-ink); color: var(--stage-bg); font-family: var(--font-headline); font-weight: 700; font-size: 16px;">
+          v.
+        </div>
+      `;
+          }
+        }
+
+        // 2. Stationery Business Card
+        const cardEl = document.getElementById("stationery-card-el");
+        const cardContent = document.getElementById("stationery-card-content");
+        const sideLabel = document.getElementById("stationery-side-label");
+        if (cardEl && cardContent && sideLabel) {
+          cardEl.classList.toggle(
+            "is-back",
+            appState.stationerySide === "back",
+          );
+          if (appState.stationerySide === "front") {
+            sideLabel.textContent = `Tarjeta de visita · Anverso (90 × 50 mm · Algodón 350 g)`;
+            cardContent.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <span style="font-family: var(--font-label); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;">Edición 2026</span>
+          <span style="font-family: var(--font-label); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: ${accent};">Creativo Digital</span>
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <svg width="104" height="104" viewBox="0 0 400 400" aria-hidden="true">
+            ${buildMainLogoMarkup(appState.variant, { fillColor: `currentColor`, accentColor: accent })}
+          </svg>
+        </div>
+        <div style="font-family: var(--font-headline); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em;">
+          Abraham Cervantes
+        </div>
+      `;
+          } else {
+            sideLabel.textContent = `Tarjeta de visita · Reverso (Impresión a sangre, sin marcos)`;
+            cardContent.innerHTML = `
+        <div>
+          <span style="font-family: var(--font-headline); font-weight: 700; font-size: 1.15rem; display: block;">Abraham Cervantes</span>
+          <span style="font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.78;">Creativo de Contenido Digital</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-family: var(--font-label); font-size: 0.68rem; line-height: 1.6; border-top: 1px solid currentColor; padding-top: 10px;">
+          <div>
+            vissueller.vercel.app<br>
+            zhutto.vercel.app
+          </div>
+          <div>
+            GH / LI: abrahammond<br>
+            BE: danycervantes
+          </div>
+        </div>
+      `;
+          }
+        }
+
+        // 3. Merchandise (Tote Bag + Heavyweight Tee)
+        const merchEl = document.getElementById("mockup-merch-group");
+        if (merchEl) {
+          const astSmall = buildMainLogoMarkup(appState.variant, {
+            fillColor: `var(--stage-ink)`,
+            accentColor: accent,
+          });
+          const markOnBag =
+            appState.merchMark === "main"
+              ? `<g transform="translate(86, 134) scale(0.24)">${astSmall}</g>`
+              : `<text x="134" y="190" fill="var(--stage-ink)" font-family="'Syne', sans-serif" font-weight="700" font-size="24" text-anchor="middle" letter-spacing="-1">vissueller</text>`;
+          const markOnTee =
+            appState.merchMark === "main"
+              ? `<g transform="translate(292, 114) scale(0.22)"><g color="var(--fabric-bone)">${buildMainLogoMarkup(appState.variant, { fillColor: `var(--fabric-bone)`, accentColor: accent })}</g></g>`
+              : `<text x="336" y="160" fill="var(--fabric-bone)" font-family="'Syne', sans-serif" font-weight="700" font-size="22" text-anchor="middle" letter-spacing="-1">vissueller</text>`;
+
+          merchEl.innerHTML = `
+      <!-- Tote Bag de lona cruda -->
+      <g>
+        <path d="M98,92 C98,38 170,38 170,92" fill="none" stroke="var(--fabric-canvas-shadow)" stroke-width="10" />
+        <rect x="64" y="92" width="140" height="176" fill="var(--fabric-canvas)" stroke="var(--outline-variant)" stroke-width="1" />
+        <line x1="64" y1="106" x2="204" y2="106" stroke="var(--fabric-canvas-shadow)" stroke-width="1" />
+        ${markOnBag}
+        <text x="134" y="294" fill="var(--on-surface-variant)" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle" letter-spacing="1.4">TOTE LONA 340 G</text>
+      </g>
+
+      <!-- Camiseta Obsidian -->
+      <g>
+        <path d="M276,66 L306,56 C322,68 350,68 366,56 L396,66 L432,110 L404,132 L390,114 L390,268 L282,268 L282,114 L268,132 L240,110 Z" fill="var(--fabric-obsidian)" />
+        <path d="M306,56 C322,74 350,74 366,56" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+        ${markOnTee}
+        <text x="336" y="294" fill="var(--on-surface-variant)" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle" letter-spacing="1.4">ALGODÓN PESADO 280 G</text>
+      </g>
+    `;
+        }
+
+        // 4. Jewelry (Pendant & Signet Ring)
+        const jewelEl = document.getElementById("mockup-jewelry-group");
+        if (jewelEl) {
+          let mLight = `var(--metal-silver-light)`;
+          let mMid = `var(--metal-silver-mid)`;
+          let mDark = `var(--metal-silver-dark)`;
+          let matTitle = `PLATA CEPILLADA 925`;
+          if (appState.jewelryMaterial === "bronze") {
+            mLight = `var(--metal-bronze-light)`;
+            mMid = `var(--metal-bronze-mid)`;
+            mDark = `var(--metal-bronze-dark)`;
+            matTitle = `BRONCE PATINADO`;
+          } else if (appState.jewelryMaterial === "gold") {
+            mLight = `var(--metal-gold-light)`;
+            mMid = `var(--metal-gold-mid)`;
+            mDark = `var(--metal-gold-dark)`;
+            matTitle = `ORO MATE 18K`;
+          }
+
+          const astMetalPath = buildAsteriskPath(
+            appState.variant,
+            200,
+            200,
+            1.3,
+          );
+
+          jewelEl.innerHTML = `
+      <!-- Colgante Medalla -->
+      <g>
+        <line x1="130" y1="20" x2="130" y2="86" stroke="${mDark}" stroke-width="1.5" />
+        <circle cx="130" cy="94" r="8" fill="none" stroke="${mMid}" stroke-width="3" />
+        <circle cx="130" cy="172" r="70" fill="${mMid}" stroke="${mDark}" stroke-width="1.5" />
+        <circle cx="130" cy="172" r="62" fill="${mLight}" stroke="${mMid}" stroke-width="1" />
+        <g transform="translate(68, 110) scale(0.31)">
+          <path d="${astMetalPath}" fill="${mDark}" />
+          <circle cx="200" cy="48" r="7" fill="${mDark}" />
+          <circle cx="352" cy="200" r="7" fill="${mDark}" />
+          <circle cx="200" cy="352" r="7" fill="${mDark}" />
+          <circle cx="48" cy="200" r="7" fill="${mDark}" />
+        </g>
+        <text x="130" y="274" fill="var(--on-surface-variant)" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle" letter-spacing="1.4">COLGANTE · ${matTitle}</text>
+      </g>
+
+      <!-- Anillo Sello -->
+      <g>
+        <ellipse cx="335" cy="178" rx="58" ry="52" fill="${mMid}" stroke="${mDark}" stroke-width="1.5" />
+        <ellipse cx="335" cy="186" rx="40" ry="34" fill="var(--surface-container-low)" stroke="${mDark}" stroke-width="1.5" />
+        <rect x="291" y="106" width="88" height="44" fill="${mLight}" stroke="${mDark}" stroke-width="1.5" />
+        <g transform="translate(307, 100) scale(0.14)">
+          <path d="${astMetalPath}" fill="${mDark}" />
+        </g>
+        <text x="335" y="274" fill="var(--on-surface-variant)" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle" letter-spacing="1.4">ANILLO SELLO · BAJORRELIEVE</text>
+      </g>
+    `;
+        }
+      }
+
+      // =========================================================================
+      // Hoisted Interactive Handlers
+      // =========================================================================
+      function setGlobalVariant(variantKey) {
+        appState.variant = variantKey;
+        const ids = ["standard", "star", "soft"];
+        for (let i = 0; i < ids.length; i++) {
+          const k = ids[i];
+          const hb = document.getElementById(`hero-var-${k}`);
+          const ib = document.getElementById(`insp-var-${k}`);
+          if (hb)
+            hb.setAttribute(
+              "aria-pressed",
+              k === variantKey ? "true" : "false",
+            );
+          if (ib)
+            ib.setAttribute(
+              "aria-pressed",
+              k === variantKey ? "true" : "false",
+            );
+        }
+        const descEl = document.getElementById("variant-description");
+        if (descEl && variantSpecs[variantKey]) {
+          descEl.textContent = variantSpecs[variantKey].desc;
+        }
+        renderMainLogos();
+        renderAnatomyDiagram();
+        renderSubbrands();
+        renderMockups();
+      }
+
+      function toggleInspectorGrid() {
+        appState.showGrid = !appState.showGrid;
+        const btn = document.getElementById("toggle-grid-btn");
+        if (btn)
+          btn.setAttribute(
+            "aria-pressed",
+            appState.showGrid ? "true" : "false",
+          );
+        renderMainLogos();
+      }
+
+      function toggleMicroMode() {
+        appState.microMode = !appState.microMode;
+        const btn = document.getElementById("toggle-micro-btn");
+        if (btn)
+          btn.setAttribute(
+            "aria-pressed",
+            appState.microMode ? "true" : "false",
+          );
+        renderMainLogos();
+      }
+
+      function toggleInspectorContrast() {
+        appState.darkStage = !appState.darkStage;
+        const btn = document.getElementById("toggle-contrast-btn");
+        const stage = document.getElementById("inspector-stage");
+        if (btn)
+          btn.setAttribute(
+            "aria-pressed",
+            appState.darkStage ? "true" : "false",
+          );
+        if (stage) stage.classList.toggle("is-dark", appState.darkStage);
+      }
+
+      function applyScaleSize(val) {
+        const num = Math.max(32, Math.min(260, parseInt(val, 10) || 220));
+        appState.scalePx = num;
+        const svgEl = document.getElementById("inspector-svg");
+        if (svgEl) {
+          svgEl.setAttribute("width", String(num));
+          svgEl.setAttribute("height", String(num));
+        }
+        renderMainLogos();
+      }
+
+      function updateScaleFromSlider(val) {
+        const numInput = document.getElementById("scale-number");
+        if (numInput) numInput.value = val;
+        applyScaleSize(val);
+      }
+
+      function updateScaleFromNumber(val) {
+        const sliderInput = document.getElementById("scale-slider");
+        if (sliderInput) sliderInput.value = val;
+        applyScaleSize(val);
+      }
+
+      function copyMainLogoSvg() {
+        const svgEl = document.getElementById("inspector-svg");
+        const fb = document.getElementById("svg-copy-feedback");
+        if (!svgEl) return;
+        const content = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">${buildMainLogoMarkup(appState.variant, { onlyAsterisk: appState.microMode || appState.scalePx < 64, fillColor: `#111111`, accentColor: `#111111` })}</svg>`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(content)
+            .then(function () {
+              if (fb)
+                fb.textContent = `Código SVG (${appState.variant}) copiado al portapapeles.`;
+            })
+            .catch(function () {
+              if (fb)
+                fb.textContent = `SVG generado listo (${content.length} caracteres).`;
+            });
+        } else {
+          if (fb)
+            fb.textContent = `SVG generado listo (${content.length} caracteres).`;
+        }
+      }
+
+      function selectAnatomyPart(part) {
+        appState.anatomyPart = part;
+        const parts = ["asterisk", "initials", "dots", "open"];
+        for (let i = 0; i < parts.length; i++) {
+          const btn = document.getElementById(`anat-btn-${parts[i]}`);
+          if (btn) btn.classList.toggle("is-selected", parts[i] === part);
+        }
+        renderAnatomyDiagram();
+      }
+
+      function selectPalette(palId) {
+        appState.paletteId = palId;
+        const ids = ["tierra", "calidos", "vibrantes", "formales"];
+        for (let i = 0; i < ids.length; i++) {
+          const btn = document.getElementById(`pal-btn-${ids[i]}`);
+          if (btn)
+            btn.setAttribute(
+              "aria-pressed",
+              ids[i] === palId ? "true" : "false",
+            );
+        }
+        renderPaletteSection();
+        renderMainLogos();
+        renderAnatomyDiagram();
+        renderSubbrands();
+        renderVissueller();
+        renderMockups();
+      }
+
+      function toggleApplyPaletteToStages() {
+        appState.applyPaletteToStages = !appState.applyPaletteToStages;
+        const btn = document.getElementById("apply-palette-btn");
+        if (btn)
+          btn.setAttribute(
+            "aria-pressed",
+            appState.applyPaletteToStages ? "true" : "false",
+          );
+        renderPaletteSection();
+        renderMainLogos();
+        renderAnatomyDiagram();
+        renderSubbrands();
+        renderVissueller();
+        renderMockups();
+      }
+
+      function copyHexValue(hex) {
+        const fb = document.getElementById("hex-copy-feedback");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(hex)
+            .then(function () {
+              if (fb) fb.textContent = `Código ${hex} copiado al portapapeles.`;
+            })
+            .catch(function () {
+              if (fb) fb.textContent = `Color seleccionado: ${hex}`;
+            });
+        } else {
+          if (fb) fb.textContent = `Color seleccionado: ${hex}`;
+        }
+      }
+
+      function updateTypeTester(val) {
+        const text =
+          val && val.trim().length > 0
+            ? val
+            : `Diseño, código y tecnología centrada en las personas`;
+        const syneEl = document.getElementById("preview-syne");
+        const interEl = document.getElementById("preview-inter");
+        if (syneEl) syneEl.textContent = text;
+        if (interEl)
+          interEl.textContent = `${text} — plataformas web a medida, sistemas de pedidos y herramientas digitales construidas con precisión editorial.`;
+      }
+
+      function updateTypeSize(val) {
+        const syneEl = document.getElementById("preview-syne");
+        if (syneEl) syneEl.style.fontSize = `${val}px`;
+      }
+
+      function setSubbrandMode(mode) {
+        appState.subbrandMode = mode;
+        const mBtn = document.getElementById("sub-mode-modular");
+        const cBtn = document.getElementById("sub-mode-compact");
+        if (mBtn)
+          mBtn.setAttribute(
+            "aria-pressed",
+            mode === "modular" ? "true" : "false",
+          );
+        if (cBtn)
+          cBtn.setAttribute(
+            "aria-pressed",
+            mode === "compact" ? "true" : "false",
+          );
+        renderSubbrands();
+      }
+
+      function toggleSubbrandInverted() {
+        appState.subbrandInverted = !appState.subbrandInverted;
+        const btn = document.getElementById("sub-mode-inverted");
+        if (btn)
+          btn.setAttribute(
+            "aria-pressed",
+            appState.subbrandInverted ? "true" : "false",
+          );
+        renderSubbrands();
+      }
+
+      function setVissuellerFinish(finish) {
+        appState.vissuellerFinish = finish;
+        const finishes = ["gallery", "obsidian", "terracotta", "active"];
+        for (let i = 0; i < finishes.length; i++) {
+          const btn = document.getElementById(`vis-fin-${finishes[i]}`);
+          if (btn)
+            btn.setAttribute(
+              "aria-pressed",
+              finishes[i] === finish ? "true" : "false",
+            );
+        }
+        renderVissueller();
+      }
+
+      function toggleVissuellerEtymology() {
+        appState.vissuellerEtymology = !appState.vissuellerEtymology;
+        const btn = document.getElementById("vis-etymology-btn");
+        if (btn)
+          btn.setAttribute(
+            "aria-pressed",
+            appState.vissuellerEtymology ? "true" : "false",
+          );
+        renderVissueller();
+      }
+
+      function setDigitalMockupMode(mode) {
+        appState.digitalMode = mode;
+        const acBtn = document.getElementById("dig-mode-ac");
+        const visBtn = document.getElementById("dig-mode-vis");
+        if (acBtn)
+          acBtn.setAttribute("aria-pressed", mode === "ac" ? "true" : "false");
+        if (visBtn)
+          visBtn.setAttribute(
+            "aria-pressed",
+            mode === "vis" ? "true" : "false",
+          );
+        renderMockups();
+      }
+
+      function setStationerySide(side) {
+        appState.stationerySide = side;
+        const fBtn = document.getElementById("stat-front-btn");
+        const bBtn = document.getElementById("stat-back-btn");
+        if (fBtn)
+          fBtn.setAttribute(
+            "aria-pressed",
+            side === "front" ? "true" : "false",
+          );
+        if (bBtn)
+          bBtn.setAttribute("aria-pressed", side === "back" ? "true" : "false");
+        renderMockups();
+      }
+
+      function setMerchMark(mark) {
+        appState.merchMark = mark;
+        const mBtn = document.getElementById("merch-mark-main");
+        const vBtn = document.getElementById("merch-mark-vis");
+        if (mBtn)
+          mBtn.setAttribute("aria-pressed", mark === "main" ? "true" : "false");
+        if (vBtn)
+          vBtn.setAttribute("aria-pressed", mark === "vis" ? "true" : "false");
+        renderMockups();
+      }
+
+      function setJewelryMaterial(mat) {
+        appState.jewelryMaterial = mat;
+        const mats = ["silver", "bronze", "gold"];
+        for (let i = 0; i < mats.length; i++) {
+          const btn = document.getElementById(`jewel-mat-${mats[i]}`);
+          if (btn)
+            btn.setAttribute(
+              "aria-pressed",
+              mats[i] === mat ? "true" : "false",
+            );
+        }
+        renderMockups();
+      }
+
+      // =========================================================================
+      // Scroll Reveal Observer & Initialization
+      // =========================================================================
+      function initScrollReveals() {
+        const items = document.querySelectorAll(".reveal-item");
+        if (!("IntersectionObserver" in window)) {
+          for (let i = 0; i < items.length; i++)
+            items[i].classList.add("is-visible");
+          return;
+        }
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            for (let i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                entries[i].target.classList.add("is-visible");
+                obs.unobserve(entries[i].target);
+              }
+            }
+          },
+          { threshold: 0.08 },
+        );
+
+        for (let i = 0; i < items.length; i++) {
+          observer.observe(items[i]);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        renderPaletteSection();
+        renderMainLogos();
+        renderAnatomyDiagram();
+        renderSubbrands();
+        renderVissueller();
+        renderMockups();
+        initVissueller3DCanvas();
+        initScrollReveals();
+      });
+    </script>
+    <!-- CAPA OPTIMIZADA -->
+<style id="capa-optimizada">
+  :root { --gutter: clamp(20px, 5vw, 64px); }
+  #manual-root {
+    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  }
+  .vissueller-stage, .subbrand-stage { padding-inline: clamp(12px, 2vw, 32px); }
+  h1, h2, h3, .prose, .lede, .meta-value, #preview-syne, #preview-mono { overflow-wrap: anywhere; }
+
+  /* Rendimiento: no pintar secciones lejanas ni animar tamaños */
+  .reveal-item {
+    opacity: 1; transform: none; transition: none;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1200px;
+  }
+  .logo-svg-live { transition: none; }
+  svg.logo-svg-live, .specimen-stage > svg { max-width: 100%; height: auto; aspect-ratio: 1; }
+  #vissueller-3d-canvas { touch-action: pan-y; }
+
+  @media (max-width: 900px) {
+    :root { --space-2xl: 2.5rem; --space-xl: 1.75rem; }
+  }
+  @media (max-width: 640px) {
+    .curatorial-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .nav-link { flex: 0 0 auto; }
+    .control-bar .btn { flex: 1 1 140px; }
+    .palette-tabs, .swatch-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .palette-tab-btn .prose, .table-museum thead { display: none; }
+    .swatch-block { height: 96px; }
+    .specimen-stage { min-height: 0 !important; }
+    .mockup-visual-frame { min-height: 0; padding: 16px 8px; }
+    .subbrand-stage { min-height: 150px; }
+    .subbrand-stage svg { height: auto; }
+    .table-museum, .table-museum tbody, .table-museum tr, .table-museum td { display: block; width: 100%; }
+    .table-museum td[data-label]::before { content: attr(data-label); display: block; font: var(--label-size) var(--font-label); color: var(--secondary); }
+  }
+  @media (max-width: 480px) {
+    #digital-ui-canvas > div:first-child { flex-wrap: wrap; gap: 8px; }
+    #digital-ui-canvas > div:last-child, #vissueller-etymology-panel > div { grid-template-columns: minmax(0, 1fr) !important; }
+    .stationery-card { aspect-ratio: auto; min-height: 210px; padding: 16px; }
+    #stationery-card-content svg { width: 80px; height: 80px; }
+  }
+</style>
+<script>
+  // Cubo 3D ligero: solo se anima cuando está a la vista, a 30 cuadros por segundo
+  initVissueller3DCanvas = function () {
+    const canvas = document.getElementById("vissueller-3d-canvas");
+    const ctx = canvas && canvas.getContext("2d");
+    if (!ctx) return;
+    const stage = document.getElementById("vissueller-stage");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const v = [];
+    for (const z of [-1, 1]) v.push([-1, -1, z], [1, -1, z], [1, 1, z], [-1, 1, z]);
+    v.push([0, -1.45, 0], [0, 1.45, 0]);
+    const e = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7],[8,0],[8,1],[8,4],[8,5],[9,2],[9,3],[9,6],[9,7]];
+    let w = 300, h = 240, color = "#111", visible = false, id = 0, last = 0, n = 0;
+
+    function draw() {
+      if (n++ % 15 === 0) color = getComputedStyle(stage).color;
+      const a = cubeState.angleY, b = cubeState.angleX, s = Math.min(w, h) * 0.25;
+      const p = v.map(function (q) {
+        const x = q[0] * Math.cos(a) - q[2] * Math.sin(a);
+        const z = q[0] * Math.sin(a) + q[2] * Math.cos(a);
+        const y = q[1] * Math.cos(b) - z * Math.sin(b);
+        const f = 3.6 / (3.6 + q[1] * Math.sin(b) + z * Math.cos(b));
+        return [w / 2 + x * s * f, h / 2 + y * s * f];
+      });
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      e.forEach(function (k) { ctx.moveTo(...p[k[0]]); ctx.lineTo(...p[k[1]]); });
+      ctx.stroke();
+    }
+    function loop(t) {
+      id = 0;
+      if (!visible) return;
+      if (t - last > 33) {
+        last = t;
+        if (!cubeState.dragging) { cubeState.angleY += 0.012; cubeState.angleX += 0.004; }
+        draw();
+      }
+      id = requestAnimationFrame(loop);
+    }
+    new ResizeObserver(function () {
+      w = canvas.width = canvas.clientWidth || 300;
+      h = canvas.height = canvas.clientHeight || 240;
+      draw();
+    }).observe(canvas);
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible && !still && !id) id = requestAnimationFrame(loop);
+    }).observe(canvas);
+    canvas.addEventListener("pointerdown", function (ev) {
+      cubeState.dragging = true; cubeState.lastX = ev.clientX; cubeState.lastY = ev.clientY;
+    });
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      addEventListener(name, function () { cubeState.dragging = false; });
+    });
+    addEventListener("pointermove", function (ev) {
+      if (!cubeState.dragging) return;
+      cubeState.angleY += (ev.clientX - cubeState.lastX) * 0.01;
+      cubeState.angleX += (ev.clientY - cubeState.lastY) * 0.01;
+      cubeState.lastX = ev.clientX; cubeState.lastY = ev.clientY;
+      draw();
+    });
+  };
+
+  (function () {
+    // El control de escala redibuja como máximo una vez por cuadro
+    const scale = applyScaleSize;
+    let value, pending = false;
+    applyScaleSize = function (val) {
+      value = val;
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { pending = false; scale(value); });
+    };
+
+    const phone = matchMedia("(max-width: 640px)");
+    const subbrands = renderSubbrands;
+    renderSubbrands = function () {
+      subbrands();
+      const crop = phone.matches && appState.subbrandMode === "compact";
+      document.querySelectorAll(".subbrand-stage svg").forEach(function (svg) {
+        svg.setAttribute("viewBox", crop ? "30 15 370 120" : "0 0 520 150");
+      });
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const heads = document.querySelectorAll(".table-museum th");
+      document.querySelectorAll(".table-museum tbody tr").forEach(function (row) {
+        Array.from(row.cells).forEach(function (cell, i) {
+          if (i) cell.dataset.label = heads[i].textContent.trim();
+        });
+      });
+      const adapt = function () { setSubbrandMode(phone.matches ? "compact" : "modular"); };
+      phone.addEventListener("change", adapt);
+      adapt();
+    });
+  })();
+</script>
+</body>
+</html>
